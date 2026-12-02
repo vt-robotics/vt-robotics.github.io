@@ -209,6 +209,80 @@ small, .small { font-size: 0.8rem; }
   .person h2 { margin-top: 0; }
 }
 
+/* ---------- Courses ---------- */
+/* Each course is a card: text on the left, one picture or video on the right. */
+.courses {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.course {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--footer-rule);
+  border-radius: 14px;
+  background: var(--footer-bg);
+}
+.course-text { flex: 1 1 0; min-width: 0; }
+/* Share of the card given to the picture or video. */
+.course-media { flex: none; width: 48%; }
+.course h2 { margin-top: 0; }
+/* Descriptions are slightly smaller than body text, like the details on the People page.
+   The course link stays at body size. */
+.course p { font-size: 0.875rem; line-height: 1.4; margin-bottom: 0.5rem; }
+.course .more { font-size: 1rem; }
+.course-text > :last-child { margin-bottom: 0; }
+
+/* The box that holds a picture, a video, or a YouTube still. Always 16:9. */
+.media {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--placeholder);
+}
+.media img, .media video, .media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+/* Play button drawn over a YouTube still. */
+.media .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+}
+.media .play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 0.55rem 0 0.55rem 0.9rem;
+  border-color: transparent transparent transparent #fff;
+}
+.media-youtube:hover .play, .media-youtube:focus-visible .play { background: var(--maroon); }
+
+/* On a narrow screen the picture or video drops below the text. */
+@media (max-width: 36em) {
+  .course { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .course-media { width: 100%; }
+}
+
 /* ---------- Simple list of dated items (used on the VRS page) ---------- */
 .editions {
   list-style: none;

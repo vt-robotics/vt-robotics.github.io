@@ -1,0 +1,25 @@
+{% comment %}
+  The picture or video shown beside one course. Pass the course as "course".
+  Shows, in this order of preference: a YouTube video, a video file, a picture, or a gray box.
+{% endcomment %}
+{% assign c = include.course %}
+{% comment %} "youtube" may be a bare video ID or a full address (watch?v=, youtu.be/, or embed/). {% endcomment %}
+{% assign yt = c.youtube | split: "v=" | last | split: "youtu.be/" | last | split: "embed/" | last | split: "&" | first | split: "?" | first | strip %}
+{% if c.youtube %}
+<a class="media media-youtube" href="https://www.youtube.com/watch?v={{ yt }}" data-youtube="{{ yt }}" aria-label="Play video: {{ c.youtube_title | default: c.name | escape }}">
+  <img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+</a>
+{% elsif c.video %}
+<div class="media">
+  <video controls muted playsinline preload="none"{% if c.video_poster %} poster="{{ c.video_poster | relative_url }}"{% endif %}>
+    <source src="{{ c.video | relative_url }}" type="video/mp4">
+  </video>
+</div>
+{% elsif c.image %}
+<div class="media">
+  <img src="{{ c.image | relative_url }}" alt="{{ c.image_alt | escape }}" width="640" height="360" loading="lazy">
+</div>
+{% else %}
+<div class="media" aria-hidden="true"></div>
+{% endif %}

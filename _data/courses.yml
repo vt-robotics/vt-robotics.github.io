@@ -1,0 +1,41 @@
+# One entry per course, in the order they should appear.
+#
+#   number:       course number, for example "ME 4524"
+#   name:         course name
+#   description:  two or three sentences on what students learn
+#   website:      link to the course website or materials (optional)
+#   website_label: text for that link; defaults to "Course website" (optional)
+#
+# Each course shows ONE picture or video on the right. Fill in one of these:
+#   image:        path to a picture in assets/images/courses/
+#   image_alt:    one sentence describing the picture
+#   video:        path to a video file in assets/video/
+#   video_poster: path to a still picture shown before the video plays
+#   youtube:      the address of a YouTube video, or just its ID
+#   youtube_title: what the video shows, for example "Final project demos"
+# With none of them, a gray box is shown.
+
+- number: ME 4524
+  name: Introduction to Robotics
+  description: >-
+    Introduces the core topics in robotics. 
+    Rigid body motion, forward kinematics, Jacobians, inverse kinematics, dynamics, control, learning, and motion planning.
+  youtube: https://www.youtube.com/watch?v=Cd-Tze3s6ds
+  youtube_title: Robot Arms | Intro to Robotics [Lecture 1]
+
+- number: ME 4584
+  name: Robotics Laboratory
+  description: >-
+    Students gain hands-on experience with robot arms.
+    Labs include measuring joint positions, implementing forward and inverse kinematics, and controlling the robot to track trajectories or apply forces.
+  image: 
+  image_alt: Students programming robots.
+
+- number: ME 4824 / ME 5824 / CS 5844
+  name: Algorithmic Human-Robot Interaction
+  description: >-
+    Designing robots that work with and around people,
+    from shared autonomy and imitation learning to user studies that measure whether
+    the robot actually helped.
+  image: /assets/images/courses/me4824.gif
+  image_alt: Simulated robot being teleoperated by a user.

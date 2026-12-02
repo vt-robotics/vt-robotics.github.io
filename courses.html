@@ -1,0 +1,42 @@
+---
+layout: default
+title: Courses
+description: Robotics courses at Virginia Tech, with a short description of each and a look at the class in action.
+permalink: /courses/
+---
+
+<h1>Courses</h1>
+
+<p>Virginia Tech offers a variety of robotics courses for undergraduate and graduate students. Below we highlight some of the most relevant.</p>
+
+<ul class="courses">
+  {% for course in site.data.courses %}
+  <li class="course">
+    <div class="course-text">
+      <h2>{{ course.number }}: {{ course.name }}</h2>
+      <p>{{ course.description }}</p>
+      {% if course.website %}<p class="more"><a href="{{ course.website }}">{{ course.website_label | default: 'Course website' }}</a></p>{% endif %}
+    </div>
+    <div class="course-media">{% include course-media.html course=course %}</div>
+  </li>
+  {% endfor %}
+</ul>
+
+<script>
+  // A YouTube video starts as a still picture. Clicking it loads the player in
+  // place; without JavaScript the link simply opens the video on YouTube.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-youtube]');
+    if (!link) return;
+    event.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.dataset.youtube) + '?autoplay=1&rel=0';
+    frame.title = link.getAttribute('aria-label').replace(/^Play video: /, '');
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    var box = document.createElement('div');
+    box.className = 'media';
+    box.appendChild(frame);
+    link.parentNode.replaceChild(box, link);
+  });
+</script>
