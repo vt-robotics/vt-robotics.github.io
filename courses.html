@@ -39,4 +39,14 @@ permalink: /courses/
     box.appendChild(frame);
     link.parentNode.replaceChild(box, link);
   });
+
+  // Visitors who ask their device for less motion get a still picture with a play button
+  // instead of a looping clip, as on the home page.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.course video[autoplay]').forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
 </script>

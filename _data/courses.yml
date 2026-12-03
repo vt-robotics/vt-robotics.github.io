@@ -11,6 +11,9 @@
 #   image_alt:    one sentence describing the picture
 #   video:        path to a video file in assets/video/
 #   video_poster: path to a still picture shown before the video plays
+#   video_alt:    one sentence describing the video
+#   video_loop:   true to play a short silent clip on repeat, like a GIF, with no controls
+#                 (convert GIFs to .mp4 this way; they load far faster)
 #   youtube:      the address of a YouTube video, or just its ID
 #   youtube_title: what the video shows, for example "Final project demos"
 # With none of them, a gray box is shown.
@@ -28,7 +31,7 @@
   description: >-
     Students gain hands-on experience with robot arms.
     Labs include measuring joint positions, implementing forward and inverse kinematics, and controlling the robot to track trajectories or apply forces.
-  image: 
+  image: /assets/images/courses/me4584.jpg
   image_alt: Students programming robots.
 
 - number: ME 4824 / ME 5824 / CS 5844
@@ -37,5 +40,7 @@
     Designing robots that work with and around people,
     from shared autonomy and imitation learning to user studies that measure whether
     the robot actually helped.
-  image: /assets/images/courses/me4824.gif
-  image_alt: Simulated robot being teleoperated by a user.
+  video: /assets/video/me4824.mp4
+  video_poster: /assets/images/courses/me4824-poster.jpg
+  video_alt: Simulated robot being teleoperated by a user.
+  video_loop: true

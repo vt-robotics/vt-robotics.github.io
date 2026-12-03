@@ -12,7 +12,8 @@
 </a>
 {% elsif c.video %}
 <div class="media">
-  <video controls muted playsinline preload="none"{% if c.video_poster %} poster="{{ c.video_poster | relative_url }}"{% endif %}>
+  {% comment %} "video_loop" plays a short silent clip on repeat, like a GIF, with no controls. {% endcomment %}
+  <video {% if c.video_loop %}autoplay loop{% else %}controls preload="none"{% endif %} muted playsinline{% if c.video_poster %} poster="{{ c.video_poster | relative_url }}"{% endif %}{% if c.video_alt %} aria-label="{{ c.video_alt | escape }}"{% endif %}>
     <source src="{{ c.video | relative_url }}" type="video/mp4">
   </video>
 </div>
