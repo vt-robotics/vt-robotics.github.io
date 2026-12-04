@@ -2,7 +2,7 @@
 #
 # Cloudflare reads this file from the built site (_site) and adds the
 # headers below to matching responses. It is not served as a page.
-# GitHub Pages ignores it. Jekyll copies it into _site only because
+# Jekyll copies it into _site only because
 # _config.yml lists it under "include:".
 #
 # Format: a path pattern on its own line, then indented "Name: value"

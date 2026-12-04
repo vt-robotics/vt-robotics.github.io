@@ -1,7 +1,7 @@
 # vt-robotics.github.io
 Website for robotics at Virginia Tech: https://vtrobotics.io
 
-The site is built with [Jekyll](https://jekyllrb.com/). GitHub Pages builds it on every push to `main`.
+The site is built with [Jekyll](https://jekyllrb.com/). Cloudflare builds and publishes it on every push to `main`, which takes about ten minutes. GitHub Pages is switched off for this repository, so https://vtrobotics.io is the only address.
 
 ## Editing
 

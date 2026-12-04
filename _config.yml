@@ -32,10 +32,10 @@ same_as:
 # Codes that prove to Google and Bing that we own the site (only needed if they
 # ask for an "HTML tag"). Paste the long code between the quotes: the part
 # inside content="...", not the whole tag.
-google_site_verification: ""
+google_site_verification: "tivcxvsJ7obGw2t_B67KixThxQ3EuVnhQUfIk5e_ORs"
 bing_site_verification: ""
 
-# Build settings. This plugin (supported by GitHub Pages) writes robots.txt,
+# Build settings. This plugin writes robots.txt,
 # which points search engines to sitemap.xml.
 plugins:
   - jekyll-sitemap
