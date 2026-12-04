@@ -2,6 +2,8 @@
   "name": "vt-robotics-webpage",
   "compatibility_date": "2026-11-21",
   "assets": {
-    "directory": "./_site"
+    "directory": "./_site",
+    // Show 404.html for an address that does not exist.
+    "not_found_handling": "404-page"
   }
 }

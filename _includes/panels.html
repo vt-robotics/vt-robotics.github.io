@@ -1,0 +1,30 @@
+{%- comment %}
+  The four panels that link to the main pages. Their words are in
+  _data/home_panels.yml. Used on the home page and on the "page not found" page.
+{% endcomment -%}
+{% capture arrow %}<svg viewBox="0 0 20 12" focusable="false"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endcapture %}
+<nav class="panels" aria-label="Explore">
+  <ul>
+    {% for panel in site.data.home_panels %}
+    <li>
+      <a class="panel" href="{{ panel.url | relative_url }}">
+        <span class="panel-head"><span class="panel-title">{{ panel.title }}</span></span>
+        <span class="panel-body">
+          <span class="panel-face">
+            <span class="panel-desc">{{ panel.text }}</span>
+            <span class="panel-arrow" aria-hidden="true">{{ arrow }}</span>
+          </span>
+          {% comment %} A white copy of the same text. The maroon carries it down over the dark copy
+               on hover, so the words appear to change color. Screen readers skip it. {% endcomment %}
+          <span class="panel-fill" aria-hidden="true">
+            <span class="panel-face panel-face-rev">
+              <span class="panel-desc">{{ panel.text }}</span>
+              <span class="panel-arrow">{{ arrow }}</span>
+            </span>
+          </span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

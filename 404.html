@@ -1,0 +1,18 @@
+---
+layout: default
+title: Page not found
+description: This page does not exist on the Virginia Tech Robotics website.
+permalink: /404.html
+sitemap: false
+noindex: true
+---
+
+{% comment %}
+  Shown for any address that does not exist. Cloudflare serves it because of
+  "not_found_handling" in wrangler.jsonc; GitHub Pages picks it up by its name.
+{% endcomment %}
+<h1>Page not found</h1>
+
+<p>The page you asked for does not exist or has moved.</p>
+
+{% include panels.html %}
