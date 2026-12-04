@@ -54,3 +54,18 @@ Overall, our goal is to develop the fundamental technology that will make robots
     {% endfor %}
   </ul>
 </nav>
+
+<!-- Sponsor logos, four to a row, sorted by name. They are listed in _data/sponsors.yml. -->
+<section class="sponsors" aria-labelledby="sponsors-title">
+  <h2 id="sponsors-title">Sponsors</h2>
+  <ul>
+    {% assign sponsors = site.data.sponsors | sort_natural: "name" %}
+    {% for sponsor in sponsors %}
+    {% capture logo %}<img src="{{ '/assets/images/sponsors/' | append: sponsor.logo | relative_url }}" alt="{{ sponsor.name | escape }}" loading="lazy">{% endcapture %}
+    <li{% if sponsor.wide %} class="wide"{% endif %}>
+      {% if sponsor.url %}<a class="sponsor" href="{{ sponsor.url }}">{{ logo }}</a>
+      {% else %}<span class="sponsor">{{ logo }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

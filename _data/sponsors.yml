@@ -1,0 +1,25 @@
+# The sponsor logos on the home page, four to a row.
+#
+#   name: the sponsor's name. It is not shown, but screen readers read it in place
+#         of the logo, and the logos are sorted by it from A to Z. Add new sponsors
+#         anywhere in this list; the page puts them in order.
+#   logo: the file in assets/images/sponsors/ (see the README for how to prepare one)
+#   url:  the sponsor's website, opened when the logo is clicked (optional)
+#   wide: true gives a very wide logo two cells instead of one, so that its
+#         lettering stays readable (optional)
+
+- name: Amazon
+  logo: amazon.png
+  url: https://www.amazon.science/
+
+- name: Mitsubishi Electric Research Laboratories
+  logo: merl.png
+  url: https://www.merl.com/
+
+- name: National Science Foundation
+  logo: nsf.png
+  url: https://www.nsf.gov/
+
+- name: U.S. Department of Agriculture
+  logo: usda.png
+  url: https://www.usda.gov/

@@ -10,9 +10,14 @@ The site is built with [Jekyll](https://jekyllrb.com/). GitHub Pages builds it o
 | Faculty on the People page | `_data/people.yml` (portraits go in `assets/images/people/`) |
 | Home page text and photo | `index.html` (photo in `assets/images/`) |
 | The three panels on the home page | `_data/home_panels.yml` |
+| Sponsor logos on the home page | `_data/sponsors.yml` (logos go in `assets/images/sponsors/`) |
 | Symposium page | `vrs.html` |
 | Header, navigation, footer | `_layouts/default.html` |
 | Fonts, colors, spacing | `assets/css/main.css` |
+
+### Adding a sponsor logo
+
+Save the logo in `assets/images/sponsors/` as a PNG with a transparent background, cropped to the edge of the artwork and no larger than 640 pixels wide or 320 pixels tall. Take the file from the sponsor's own website or brand page, and leave its colors and proportions as they are. Then add the sponsor to `_data/sponsors.yml`; the home page sorts the logos by name.
 
 ## Previewing on your computer
 

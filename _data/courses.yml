@@ -37,7 +37,7 @@
 - number: ME 4824 / ME 5824 / CS 5844
   name: Algorithmic Human-Robot Interaction
   description: >-
-    Design robots that work with and learn from people.
+    Design robots that work with people.
     Agentic policies, imitation learning, human models, shared autonomy, assistive robotics, game theory, communication, user study design.
   video: /assets/video/me4824.mp4
   video_poster: /assets/images/courses/me4824-poster.jpg
