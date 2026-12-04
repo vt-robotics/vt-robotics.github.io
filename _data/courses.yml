@@ -38,6 +38,14 @@
   image: /assets/images/courses/me4584.jpg
   image_alt: Students programming robots.
 
+- number: ME 5704 / ECE 5704
+  name: Robotics and Automation
+  description: >-
+    Advance your mathematical foundations for robot arms and mobile systems. 
+    Differential kinematics, Lagrangian dynamics, nonlinear and Lyapunov-based control, redundancy resolution, control barrier functions.
+  image: /assets/images/courses/me5704.jpg
+  image_alt: Robot arm reaching for a whiteboard.
+
 - number: ME 4824 / ME 5824 / CS 5844
   name: Algorithmic Human-Robot Interaction
   description: >-
@@ -47,3 +55,11 @@
   video_poster: /assets/images/courses/me4824-poster.jpg
   video_alt: Examples of course final projects.
   video_loop: true
+
+- number: ME 6604
+  name: Model Predictive Control for Agile Robots
+  description: >-
+    Create agile robotic systems. 
+    Convex and nonlinear optimization, linear and nonlinear model predictive control, behavioral systems theory, multi-agent teams.
+  image: /assets/images/courses/me6604.jpg
+  image_alt: Quadruped robot walking over wooden beams.
