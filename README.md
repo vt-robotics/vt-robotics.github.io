@@ -12,7 +12,7 @@ The site is built with [Jekyll](https://jekyllrb.com/). GitHub Pages builds it o
 | The four panels on the home page | `_data/home_panels.yml` |
 | Sponsor logos on the home page | `_data/sponsors.yml` (logos go in `assets/images/sponsors/`) |
 | Symposium page | `vrs.html` |
-| Blog posts | one file per post in `_posts/` (see below) |
+| Blog posts | one file per post in `_posts/`; its photos and other files go in `assets/blog/` (see below) |
 | Header, navigation, footer | `_layouts/default.html` |
 | Fonts, colors, spacing | `assets/css/main.css` |
 
@@ -29,12 +29,14 @@ Add a file to `_posts/` named `YYYY-MM-DD-short-name.md`. It appears at `/blog/s
 - `authors`: a list of names, shown joined by commas
 - `summary`: one to three sentences shown in the list
 - `kind`: optional label such as `Article`, `Tutorial`, `Video` or `Paper`; `Video` also draws a play button over the picture
-- `image`: optional picture, shown 16:9 in the list (a path such as `/assets/images/blog/name.jpg`, or a full web address)
+- `image`: optional picture, shown 16:9 in the list (a path such as `/assets/blog/short-name/cover.jpg`)
 - `image_alt`: one sentence describing the picture
 - `link`: for a post that lives on another website, its address; the list then links straight there, with a small arrow
 - `link_label`: the website's name as shown, for example `agenticpolicies.org`; defaults to the domain of `link`
 
 Write the post below the fields, in Markdown. A post with `link` can leave this empty: its page then shows the summary and a link to the website.
+
+Each post has its own folder for photos and other files (videos, slides, PDFs): `assets/blog/short-name/`, named like the post. The picture for the list goes there as `cover.jpg`. To show a photo inside a post, write `![One sentence describing the photo](/assets/blog/short-name/photo.jpg)`. Keep photos under about 1600 pixels wide and save them as JPEG so pages load quickly.
 
 ## Previewing on your computer
 

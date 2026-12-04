@@ -11,6 +11,6 @@ summary: >-
 kind: Tutorial
 link: https://agenticpolicies.org/
 link_label: agenticpolicies.org
-image: https://agenticpolicies.org/img/preview.png
+image: /assets/blog/agentic-policies/cover.jpg
 image_alt: Two robot arms at a table.
 ---
