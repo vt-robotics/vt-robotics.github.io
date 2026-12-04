@@ -13,7 +13,8 @@ permalink: /courses/
   {% for course in site.data.courses %}
   <li class="course">
     <div class="course-text">
-      <h2>{{ course.number }}: {{ course.name }}</h2>
+      <h2>{{ course.name }}</h2>
+      {% if course.number %}<p class="course-number">{{ course.number }}</p>{% endif %}
       <p>{{ course.description }}</p>
       {% if course.website %}<p class="more"><a href="{{ course.website }}">{{ course.website_label | default: 'Course website' }}</a></p>{% endif %}
     </div>
