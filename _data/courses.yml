@@ -21,7 +21,7 @@
 - number: ME 4524
   name: Introduction to Robotics
   description: >-
-    Introduces the core topics in robotics. 
+    Discover the fundamental topics in robotics. 
     Rigid body motion, forward kinematics, Jacobians, inverse kinematics, dynamics, control, learning, and motion planning.
   youtube: https://www.youtube.com/watch?v=Cd-Tze3s6ds
   youtube_title: Robot Arms | Intro to Robotics [Lecture 1]
@@ -29,18 +29,17 @@
 - number: ME 4584
   name: Robotics Laboratory
   description: >-
-    Students gain hands-on experience with robot arms.
-    Labs include measuring joint positions, implementing forward and inverse kinematics, and controlling the robot to track trajectories or apply forces.
+    Gain hands-on experience with robot arms.
+    Labs include measuring joint positions; implementing forward and inverse kinematics; controlling the robot to track trajectories or apply forces.
   image: /assets/images/courses/me4584.jpg
   image_alt: Students programming robots.
 
 - number: ME 4824 / ME 5824 / CS 5844
   name: Algorithmic Human-Robot Interaction
   description: >-
-    Designing robots that work with and around people,
-    from shared autonomy and imitation learning to user studies that measure whether
-    the robot actually helped.
+    Design robots that work with and learn from people.
+    Agentic policies, imitation learning, human models, shared autonomy, assistive robotics, game theory, communication, user study design.
   video: /assets/video/me4824.mp4
   video_poster: /assets/images/courses/me4824-poster.jpg
-  video_alt: Simulated robot being teleoperated by a user.
+  video_alt: Examples of course final projects.
   video_loop: true
