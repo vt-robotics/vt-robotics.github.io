@@ -57,6 +57,11 @@ html { font-size: 100%; }
 @media (min-width: 48em) { html { font-size: 112.5%; } }
 @media (min-width: 64em) { html { font-size: 125%; } }
 
+/* Always keep room for the scrollbar, so the column sits in the same place on a
+   page too short to scroll (like the Blog page) as on a long one. Scrollbars that
+   float over the page (phones, Macs) take no room, so nothing changes there. */
+html { scrollbar-gutter: stable; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -530,8 +535,6 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 /* ---------- Blog ---------- */
 /* The blog page (blog.html), the card for each post (_includes/blog-entry.html),
    and the page for one post (_layouts/post.html). */
-.blog-intro { margin-bottom: 1.75rem; }
-
 .posts {
   list-style: none;
   margin: 0 0 1.5rem;
@@ -556,7 +559,6 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .post-title a:hover, .post-title a:focus-visible { color: var(--maroon); text-decoration: underline; }
 
 .post-authors { font-size: 0.875rem; line-height: 1.35; margin-bottom: 0.6rem; }
-.post-more { margin-bottom: 0; }
 
 /* The website a link post goes to, then a small arrow pointing up and out.
    The arrow never wraps onto a line of its own. */
@@ -589,7 +591,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .posts--cards .post-media { flex: none; width: 40%; }
 .posts--cards .post-summary { font-size: 0.875rem; line-height: 1.4; margin-bottom: 0.75rem; }
 /* A thin rule above the link, as on the Stanford cards. */
-.posts--cards .post-more { padding-top: 0.5rem; border-top: 1px solid var(--sponsor-rule); }
+.posts--cards .post-more { margin-bottom: 0; padding-top: 0.5rem; border-top: 1px solid var(--sponsor-rule); }
 
 /* On a narrow screen the card stacks, with the picture on top so the link
    still ends the card. */
@@ -600,7 +602,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 
 /* The page for one post: a link back, the title, authors and date, a rule,
    the picture, then the post. */
-.post-back { margin: 0 0 1.25rem; font-size: 0.875rem; }
+.post-back { margin: 0 0 0.5rem; font-size: 0.875rem; }
 .post-back a { color: var(--footer-text); text-decoration: none; }
 .post-back a:hover, .post-back a:focus-visible { color: var(--maroon); text-decoration: underline; }
 .post-page-head {
@@ -608,7 +610,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--rule);
 }
-.post-page-head h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+.post-page-head h1 { margin: 0 0 0.5rem; }
 .post-page-head .post-authors { font-size: 1rem; margin-bottom: 0.25rem; }
 .post-page-head .post-meta { margin: 0; }
 .post-page-image { margin: 0 0 1.5rem; }
