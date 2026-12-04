@@ -35,7 +35,8 @@ permalink: /people/
       <h2><a href="{{ person.url | relative_url }}">{{ person.name }}</a></h2>
       {% if person.title != "" or person.department %}<p>{% if person.title != "" %}{{ person.title }}{% if person.department %}, {% endif %}{% endif %}{{ person.department }}</p>{% endif %}
       {% if person.area %}<p>{{ person.area }}</p>{% endif %}
-      {% if person.website %}<p class="lab"><a href="{{ person.website }}">{{ person.website_label | default: 'Lab website' }}</a></p>{% endif %}
+      {% comment %} The lab link is a button: the lab's name, then an arrow in a small end cap. {% endcomment %}
+      {% if person.website %}<p class="lab"><a href="{{ person.website }}"><span class="lab-name">{{ person.website_label | default: 'Lab website' }}</span><span class="lab-cap"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>{% endif %}
     </div>
   </li>
   {% endfor %}
