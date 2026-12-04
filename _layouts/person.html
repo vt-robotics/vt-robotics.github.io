@@ -38,7 +38,7 @@ layout: default
       <h1>{{ page.name }}</h1>
       <p class="profile-role">{% if page.title != "" %}{{ page.title }}, {% endif %}{% if page.department %}{{ page.department }}, {% endif %}Virginia Tech</p>
       {% if page.area %}<p>Research area: {{ page.area }}</p>{% endif %}
-      {% if page.website %}<p class="lab"><a href="{{ page.website | escape }}">{{ page.website_label | default: 'Lab website' }}</a></p>{% endif %}
+      {% if page.website %}{% include lab-button.html url=page.website label=page.website_label %}{% endif %}
       {% if page.links.size > 0 %}
       <ul class="profile-links">
         {% for link in page.links %}<li><a href="{{ link.url | escape }}">{{ link.label }}</a></li>{% endfor %}

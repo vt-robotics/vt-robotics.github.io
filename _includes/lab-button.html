@@ -1,0 +1,6 @@
+{%- comment %}
+  The lab link as a button: the lab's name, then an arrow in a small end cap.
+  Used on the People page and on each person's page. Pass the address as "url"
+  and the lab's name as "label". The look is in assets/css/main.css.
+{% endcomment -%}
+<p class="lab"><a href="{{ include.url | escape }}"><span class="lab-name">{{ include.label | default: 'Lab website' }}</span><span class="lab-cap"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>

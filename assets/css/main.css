@@ -432,13 +432,14 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .person p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
 .person .lab { margin-top: 0.75rem; }
 
-/* The lab button, in the colors of the home page panels: the lab's name in white
+/* The lab button, on the People page and on each person's own page
+   (_includes/lab-button.html), in the colors of the home page panels: the lab's name in white
    on maroon, then a short end cap with an arrow, split by a thin orange line. On
    hover or keyboard focus the orange line widens to fill the end cap, and the
    arrow turns maroon and moves a little to the right. The button is as wide as
    the name; a long name wraps onto two lines and the end cap stays beside it.
    Its sizes are in em, so the whole button grows and shrinks with its words. */
-.person .lab a {
+:is(.person, .profile-head) .lab a {
   display: flex;
   width: fit-content;
   max-width: 100%;
@@ -452,7 +453,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   letter-spacing: 0.01em;
   text-decoration: none;
 }
-.person .lab a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+:is(.person, .profile-head) .lab a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .lab-name {
   min-width: 0;
   padding: 0.45em 0.8em;
@@ -492,13 +493,13 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 /* Filled: on hover (only where there is a pointer, so a tap on a phone does not
    leave a button stuck) and on keyboard focus. */
 @media (hover: hover) {
-  .person .lab a:hover .lab-cap { color: var(--maroon); }
-  .person .lab a:hover .lab-cap::before { transform: none; }
-  .person .lab a:hover .lab-cap svg { transform: translateX(0.2em); }
+  :is(.person, .profile-head) .lab a:hover .lab-cap { color: var(--maroon); }
+  :is(.person, .profile-head) .lab a:hover .lab-cap::before { transform: none; }
+  :is(.person, .profile-head) .lab a:hover .lab-cap svg { transform: translateX(0.2em); }
 }
-.person .lab a:focus-visible .lab-cap { color: var(--maroon); }
-.person .lab a:focus-visible .lab-cap::before { transform: none; }
-.person .lab a:focus-visible .lab-cap svg { transform: translateX(0.2em); }
+:is(.person, .profile-head) .lab a:focus-visible .lab-cap { color: var(--maroon); }
+:is(.person, .profile-head) .lab a:focus-visible .lab-cap::before { transform: none; }
+:is(.person, .profile-head) .lab a:focus-visible .lab-cap svg { transform: translateX(0.2em); }
 
 /* Visitors who ask their device for less motion get the change at once. */
 @media (prefers-reduced-motion: reduce) {
@@ -511,7 +512,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   .person h2 { margin-top: 0; }
   /* A little less room inside the button, so every lab name fits on one line on
      most phones. On the narrowest ones a long name wraps onto two centered lines. */
-  .person .lab a { letter-spacing: 0; }
+  :is(.person, .profile-head) .lab a { letter-spacing: 0; }
   .lab-name { padding: 0.45em 0.55em; text-align: center; }
   .lab-cap { width: calc(2em + 4px); }
 }
@@ -537,10 +538,11 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 }
 .profile-head > div { min-width: 0; }
 .profile-head h1 { margin: 0.5rem 0 0.75rem; }
-/* Rank, department and research area are slightly smaller than body text.
-   The lab link stays at body size. */
+/* Rank, department, research area and the lab button are slightly smaller
+   than body text, as on the People page. The button itself is styled with the
+   People page's, above. */
 .profile-head p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
-.profile-head .lab { font-size: 1rem; }
+.profile-head .lab { margin-top: 0.75rem; }
 /* Other links (Google Scholar and so on) sit side by side and wrap as needed. */
 .profile-links {
   display: flex;
