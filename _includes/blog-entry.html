@@ -1,6 +1,8 @@
 {% comment %}
   One card in the list of blog posts on blog.html.
-    post: the post (a file in _posts/)
+    post:  the post (a file in _posts/)
+    first: true for the first card on the page, whose picture loads at once;
+           the others load when the reader scrolls to them
 
   The title is the main link. A post with "link" goes straight to that address,
   and its website is named beside a small arrow so readers know they are leaving
@@ -35,7 +37,7 @@
   {% comment %} The picture, always 16:9. A post whose kind is "Video" gets a play button over it. {% endcomment %}
   {% if p.image -%}
   <a class="media post-media" href="{{ href }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="640" height="360" loading="lazy">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="640" height="360"{% unless include.first %} loading="lazy"{% endunless %}>
     {%- if p.kind == "Video" %}<span class="play"></span>{% endif %}
   </a>
   {%- endif %}

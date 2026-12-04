@@ -1,0 +1,10 @@
+---
+# One faculty member. Every field is explained in _people/akbari-hamed-kaveh.md.
+name: Suyi Li
+title: Associate Professor
+department: Mechanical Engineering
+area: Soft Robots
+website: https://dare.super.site/
+website_label: DARE Lab
+picture: /assets/images/people/suyi-li.jpg
+---

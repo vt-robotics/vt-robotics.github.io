@@ -1,7 +1,11 @@
 ---
 layout: default
 title: People
-description: Robotics faculty at Virginia Tech, with their departments, research areas, and lab websites.
+seo_title: "Robotics Faculty at Virginia Tech | VT Robotics"
+description: >-
+  Meet the robotics faculty at Virginia Tech in Blacksburg, Virginia: their
+  departments, research areas, and the labs they lead.
+schema_type: CollectionPage
 permalink: /people/
 ---
 
@@ -15,13 +19,21 @@ permalink: /people/
   </div>
 </div>
 
+{% comment %}
+  One entry per file in _people/, in the order of the file names (last name
+  first, so the list is alphabetical by last name). The name links to the
+  person's own page. The portrait links there too for mouse users, but that
+  second link is skipped by the keyboard and by screen readers, so each person
+  is one tab stop. The portrait keeps its description for image search.
+{% endcomment %}
 <ul class="people">
-  {% for person in site.data.people %}
+  {% assign people = site.people | sort_natural: "slug" %}
+  {% for person in people %}
   <li class="person" data-area="{{ person.area | escape }}">
-    <img src="{{ person.picture | default: '/assets/images/person-placeholder.svg' | relative_url }}" alt="{% if person.picture %}Portrait of {{ person.name }}{% endif %}" width="150" height="200" loading="lazy">
+    <a class="person-photo" href="{{ person.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ person.picture | default: '/assets/images/person-placeholder.svg' | relative_url }}" alt="{% if person.picture %}Portrait of {{ person.name | escape }}{% endif %}" width="150" height="200"{% if forloop.index > 3 %} loading="lazy"{% endif %}></a>
     <div>
-      <h2>{{ person.name }}</h2>
-      <p>{{ person.title }}, {{ person.department }}</p>
+      <h2><a href="{{ person.url | relative_url }}">{{ person.name }}</a></h2>
+      {% if person.title != "" or person.department %}<p>{% if person.title != "" %}{{ person.title }}{% if person.department %}, {% endif %}{% endif %}{{ person.department }}</p>{% endif %}
       {% if person.area %}<p>{{ person.area }}</p>{% endif %}
       {% if person.website %}<p class="lab"><a href="{{ person.website }}">{{ person.website_label | default: 'Lab website' }}</a></p>{% endif %}
     </div>
@@ -30,8 +42,8 @@ permalink: /people/
 </ul>
 
 <script>
-  // Sort control for the faculty list. "Name" is the order of _data/people.yml
-  // (alphabetical by last name). "Area" sorts by research area, keeping that
+  // Sort control for the faculty list. "Name" is the order of the files in
+  // _people/ (alphabetical by last name). "Area" sorts by research area, keeping that
   // same order within each area; anyone without an area goes last.
   (function () {
     var list = document.querySelector('.people');

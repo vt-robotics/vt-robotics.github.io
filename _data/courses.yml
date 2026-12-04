@@ -5,6 +5,10 @@
 #   description:  two or three sentences on what students learn
 #   website:      link to the course website or materials (optional)
 #   website_label: text for that link; defaults to "Course website" (optional)
+#   instructors:  the faculty who teach it (optional), each spelled as on their page
+#                 in _people/. The course is then listed on each of their pages.
+#                   instructors:
+#                     - Dylan Losey
 #
 # Each course shows ONE picture or video on the right. Fill in one of these:
 #   image:        path to a picture in assets/images/courses/

@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Blog
-description: Stories from the students and faculty of VT Robotics, newest first.
+seo_title: "Virginia Tech Robotics Blog | VT Robotics"
+description: Articles, tutorials, and news from the students and faculty of Virginia Tech Robotics, newest first.
+schema_type: CollectionPage
 permalink: /blog/
 ---
 
@@ -15,7 +17,7 @@ permalink: /blog/
 {% else %}
 <ul class="posts posts--cards">
   {% for post in site.posts %}
-  <li>{% include blog-entry.html post=post %}</li>
+  <li>{% include blog-entry.html post=post first=forloop.first %}</li>
   {% endfor %}
 </ul>
 {% endif %}

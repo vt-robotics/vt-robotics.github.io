@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% seo %}
+  {%- include head-seo.html %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon-48.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/images/favicon-192.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/texgyrepagella-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- comment %} The home page opens with a video; its first frame is fetched early so the page appears sooner. {% endcomment %}
+  {%- if page.url == "/" %}
+  <link rel="preload" href="{{ '/assets/images/home-poster.jpg' | relative_url }}" as="image" fetchpriority="high">
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
@@ -13,7 +20,7 @@
     <div class="wrap">
       <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="VT Robotics home">{% include logo.svg %}</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="{{ '/people/' | relative_url }}"{% if page.url == '/people/' %} aria-current="page"{% endif %}>People</a>
+        <a href="{{ '/people/' | relative_url }}"{% assign section = page.url | slice: 0, 8 %}{% if section == '/people/' %} aria-current="page"{% endif %}>People</a>
         <a href="{{ '/courses/' | relative_url }}"{% if page.url == '/courses/' %} aria-current="page"{% endif %}>Courses</a>
         <a href="{{ '/vrs/' | relative_url }}"{% if page.url == '/vrs/' %} aria-current="page"{% endif %}>VRS</a>
         <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>

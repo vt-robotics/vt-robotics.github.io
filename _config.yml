@@ -1,26 +1,75 @@
 # Site settings
-title: VT Robotics
-tagline: Robotics at Virginia Tech
+#
+# These names are what search engines show for the site. "title" is the main
+# name; "short_title" is the other name people search for. Use the same two
+# names everywhere else we appear (LinkedIn, lab websites, email signatures).
+title: Virginia Tech Robotics
+short_title: VT Robotics
+# The home page's line in search results.
+home_title: "Virginia Tech Robotics (VT Robotics): Faculty, Labs, and Courses"
+# One or two sentences shown under the home page in search results, and on any
+# page that has no description of its own.
 description: >-
-  Virginia Tech Robotics creates hardware and algorithms for intelligent systems
-  that will change the world. Meet our faculty and explore their labs.
+  Virginia Tech Robotics (VT Robotics): meet the robotics faculty at Virginia
+  Tech in Blacksburg, find their labs and courses, and follow the Virginia
+  Robotics Symposium.
 url: "https://vtrobotics.io"
 baseurl: ""
 lang: en
+timezone: America/New_York
 
-# Build settings (both plugins are supported by GitHub Pages)
+# The picture shown when a page is shared (in a text message, on LinkedIn, in
+# Slack) and the page has no picture of its own. 1200 x 630 pixels.
+social_image: /assets/images/social-card.jpg
+social_image_alt: A student wearing a mixed-reality headset guides a robot arm by hand in a Virginia Tech robotics lab
+# A square copy of the logo, which search engines show beside our name.
+logo: /assets/images/logo-512.png
+# Our pages on other websites. Search engines use these to tell that they are
+# all the same organization. Add new ones (YouTube, GitHub) as they are created.
+same_as:
+  - https://www.linkedin.com/company/vt-robotics/
+
+# Codes that prove to Google and Bing that we own the site (only needed if they
+# ask for an "HTML tag"). Paste the long code between the quotes: the part
+# inside content="...", not the whole tag.
+google_site_verification: ""
+bing_site_verification: ""
+
+# Build settings. This plugin (supported by GitHub Pages) writes robots.txt,
+# which points search engines to sitemap.xml.
 plugins:
-  - jekyll-seo-tag
   - jekyll-sitemap
+# Faculty are the files in _people/, one per person. Each one gets a page of
+# its own with an address like /people/losey-dylan/.
+collections:
+  people:
+    output: true
+    permalink: /people/:name/
+
 # Blog posts are the files in _posts/. Each one gets the post layout and an
 # address like /blog/name-of-the-post/.
 defaults:
+  - scope:
+      path: ""
+      type: people
+    values:
+      layout: person
+      title: ""     # a person's rank; without this line a missing rank would show the file name
+      parent_title: People
+      parent_url: /people/
   - scope:
       path: ""
       type: posts
     values:
       layout: post
       permalink: /blog/:title/
+      parent_title: Blog
+      parent_url: /blog/
+
+# Files that start with "_" are normally left out of the site. This one tells
+# the web host how long browsers may keep fonts, pictures and videos.
+include:
+  - _headers
 
 exclude:
   - README.md

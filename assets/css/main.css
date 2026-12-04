@@ -410,6 +410,9 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   gap: 1.5rem;
   padding: 0.75rem 0;
 }
+/* The portrait links to the person's page, like the name (see people.html). */
+.person-photo { flex: none; display: block; }
+.person-photo img { display: block; }
 .person img {
   flex: none;
   width: 150px;
@@ -420,6 +423,10 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 }
 .person div { min-width: 0; }
 .person h2 { margin-top: 0.75rem; }
+/* The name is the main link: dark, and maroon when hovered or focused, like
+   the titles on the Blog page. */
+.person h2 a { color: var(--text); text-decoration: none; }
+.person h2 a:hover, .person h2 a:focus-visible { color: var(--maroon); text-decoration: underline; }
 /* Title and department, and research area, are slightly smaller than body text.
    The lab link stays at body size. */
 .person p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
@@ -429,6 +436,60 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   .person { gap: 1rem; }
   .person img { width: 96px; }
   .person h2 { margin-top: 0; }
+}
+
+/* ---------- Page for one person ---------- */
+/* _layouts/person.html: a link back to People (styled like the link back on a
+   blog post), then the portrait on the left and the name and details on the
+   right, as in the People list but larger. Below that come the bio and the
+   courses, if the person has them. */
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.profile-head img {
+  flex: none;
+  width: 180px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--placeholder);
+}
+.profile-head > div { min-width: 0; }
+.profile-head h1 { margin: 0.5rem 0 0.75rem; }
+/* Rank, department and research area are slightly smaller than body text.
+   The lab link stays at body size. */
+.profile-head p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
+.profile-head .lab { font-size: 1rem; }
+/* Other links (Google Scholar and so on) sit side by side and wrap as needed. */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+/* Courses: a ruled list, each name with its course number on the line below in
+   small gray Georgia (the .post-meta style). */
+.profile-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.profile-list li { padding: 0.5rem 0; line-height: 1.4; }
+.profile-list .post-meta { display: block; margin: 0.15rem 0 0; }
+
+/* Narrow screens: a smaller portrait, as in the People list. */
+@media (max-width: 32em) {
+  .profile-head { gap: 1rem; }
+  .profile-head img { width: 112px; }
+  .profile-head h1 { margin-top: 0; }
 }
 
 /* ---------- Courses ---------- */

@@ -1,0 +1,110 @@
+---
+layout: default
+---
+{% comment %}
+  The page for one faculty member (a file in _people/). It shows what the People
+  page shows about them: a link back to People, the portrait, name, rank and
+  department, research area, and lab. The fields are explained in
+  _people/akbari-hamed-kaveh.md.
+
+  Three optional extras appear only if they are filled in: other links ("links"),
+  a bio (the text below the person's front matter), and their courses (any
+  course in _data/courses.yml whose "instructors" list contains this person's
+  name or one of their also_known_as spellings; each links to that course on
+  the Courses page, whose address is made the same way there).
+{% endcomment %}
+{% assign none = "" | split: "" %}
+{% assign names = none | push: page.name %}
+{% for n in page.also_known_as %}{% assign names = names | push: n %}{% endfor %}
+{% assign bio = content | strip %}
+
+{% assign courses = none %}
+{% for course in site.data.courses %}
+  {% for n in names %}
+    {% if course.instructors contains n %}{% assign courses = courses | push: course %}{% break %}{% endif %}
+  {% endfor %}
+{% endfor %}
+
+<article class="profile">
+  <p class="post-back"><a href="{{ '/people/' | relative_url }}"><span aria-hidden="true">&larr;</span> People</a></p>
+
+  <header class="profile-head">
+    {% if page.picture %}
+    <img src="{{ page.picture | relative_url }}" alt="Portrait of {{ page.name | escape }}" width="300" height="400">
+    {% else %}
+    <img src="{{ '/assets/images/person-placeholder.svg' | relative_url }}" alt="" width="300" height="400">
+    {% endif %}
+    <div>
+      <h1>{{ page.name }}</h1>
+      <p class="profile-role">{% if page.title != "" %}{{ page.title }}, {% endif %}{% if page.department %}{{ page.department }}, {% endif %}Virginia Tech</p>
+      {% if page.area %}<p>Research area: {{ page.area }}</p>{% endif %}
+      {% if page.website %}<p class="lab"><a href="{{ page.website | escape }}">{{ page.website_label | default: 'Lab website' }}</a></p>{% endif %}
+      {% if page.links.size > 0 %}
+      <ul class="profile-links">
+        {% for link in page.links %}<li><a href="{{ link.url | escape }}">{{ link.label }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if bio != "" %}
+  <div class="profile-bio">
+    {{ content }}
+  </div>
+  {% endif %}
+
+  {% if courses.size > 0 %}
+  <h2>Courses</h2>
+  <ul class="profile-list">
+    {% for course in courses %}
+    <li><a href="{{ '/courses/' | relative_url }}#{{ course.number | default: course.name | slugify }}">{{ course.name }}</a>{% if course.number %} <span class="post-meta">{{ course.number }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+</article>
+
+{% comment %}
+  Structured data that tells search engines who this person is. The page's own
+  details (title, breadcrumb) are in _includes/head-seo.html, which points here
+  through the "#person" address.
+{% endcomment %}
+{% assign site_url = '/' | absolute_url %}
+{% assign same_as = none %}
+{% for link in page.links %}{% if link.url %}{% assign same_as = same_as | push: link.url %}{% endif %}{% endfor %}
+{% for address in page.same_as %}{% assign same_as = same_as | push: address %}{% endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ page.url | absolute_url | append: '#person' | jsonify }},
+  "name": {{ page.name | jsonify }},
+  {%- if page.also_known_as.size > 0 %}
+  "alternateName": {{ page.also_known_as | jsonify }},
+  {%- endif %}
+  {%- if page.title != "" %}
+  "jobTitle": {{ page.title | jsonify }},
+  {%- endif %}
+  {%- if page.picture %}
+  "image": {{ page.picture | absolute_url | jsonify }},
+  {%- endif %}
+  {%- if bio != "" %}
+  "description": {{ bio | strip_html | normalize_whitespace | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | jsonify }},
+  {%- endif %}
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Virginia Tech", "url": "https://www.vt.edu/" },
+  "worksFor": { "@type": "CollegeOrUniversity", "name": "Virginia Tech", "url": "https://www.vt.edu/" },
+  "memberOf": [
+    { "@type": "Organization", "@id": {{ site_url | append: '#organization' | jsonify }}, "name": {{ site.title | jsonify }}, "url": {{ site_url | jsonify }} }
+    {%- if page.website_label %},
+    { "@type": "ResearchOrganization", "name": {{ page.website_label | jsonify }}{% if page.website %}, "url": {{ page.website | jsonify }}{% endif %} }
+    {%- endif %}
+  ],
+  {%- if page.area %}
+  "knowsAbout": {{ page.area | jsonify }},
+  {%- endif %}
+  {%- if same_as.size > 0 %}
+  "sameAs": {{ same_as | jsonify }},
+  {%- endif %}
+  "url": {{ page.url | absolute_url | jsonify }}
+}
+</script>

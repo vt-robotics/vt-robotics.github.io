@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Courses
-description: Robotics courses at Virginia Tech, with a short description of each and a look at the class in action.
+seo_title: "Robotics Courses at Virginia Tech | VT Robotics"
+description: Robotics courses at Virginia Tech for undergraduate and graduate students, with course numbers, descriptions, and a look at each class in action.
+schema_type: CollectionPage
 permalink: /courses/
 ---
 
@@ -11,7 +13,7 @@ permalink: /courses/
 
 <ul class="courses">
   {% for course in site.data.courses %}
-  <li class="course">
+  <li class="course" id="{{ course.number | default: course.name | slugify }}">
     <div class="course-text">
       <h2>{{ course.name }}</h2>
       {% if course.number %}<p class="course-number">{{ course.number }}</p>{% endif %}
@@ -22,6 +24,39 @@ permalink: /courses/
   </li>
   {% endfor %}
 </ul>
+
+{% comment %} The same list in the form search engines read (schema.org "Course"). Nothing to edit here;
+     it follows _data/courses.yml. {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Robotics courses at Virginia Tech",
+  "itemListElement": [
+    {%- for course in site.data.courses %}
+    {%- assign anchor = course.number | default: course.name | slugify %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "Course",
+        "url": {{ page.url | absolute_url | append: "#" | append: anchor | jsonify }},
+        "name": {{ course.name | jsonify }},
+        {%- if course.number %}
+        "courseCode": {{ course.number | jsonify }},
+        {%- endif %}
+        "description": {{ course.description | strip_html | normalize_whitespace | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | jsonify }},
+        "provider": {
+          "@type": "CollegeOrUniversity",
+          "name": "Virginia Tech",
+          "sameAs": "https://www.vt.edu/"
+        }
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
 
 <script>
   // A YouTube video starts as a still picture. Clicking it loads the player in

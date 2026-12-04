@@ -1,0 +1,39 @@
+# Extra HTTP headers for vtrobotics.io (Cloudflare Workers static assets).
+#
+# Cloudflare reads this file from the built site (_site) and adds the
+# headers below to matching responses. It is not served as a page.
+# GitHub Pages ignores it. Jekyll copies it into _site only because
+# _config.yml lists it under "include:".
+#
+# Format: a path pattern on its own line, then indented "Name: value"
+# lines. "*" matches the rest of the path. Every matching rule applies,
+# so do not set the same header in two rules that can both match
+# (the values would be joined with a comma).
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Security headers for every response.
+# HSTS tells browsers to use HTTPS for this host for one year
+# (this host only: no includeSubDomains, no preload).
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Fonts, images, video and blog files: cache for one week.
+# File names have no content hash, so a replaced file can take up to a
+# week to reach returning visitors; give a changed file a new name if it
+# must update sooner.
+/assets/fonts/*
+  Cache-Control: public, max-age=604800
+
+/assets/images/*
+  Cache-Control: public, max-age=604800
+
+/assets/video/*
+  Cache-Control: public, max-age=604800
+
+/assets/blog/*
+  Cache-Control: public, max-age=604800
+
+# HTML pages and the stylesheet keep Cloudflare's default (the browser checks for
+# a newer copy on every visit), so a change to them shows up at once.
