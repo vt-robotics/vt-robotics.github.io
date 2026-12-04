@@ -12,6 +12,16 @@ lang: en
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+# Blog posts are the files in _posts/. Each one gets the post layout and an
+# address like /blog/name-of-the-post/.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+
 exclude:
   - README.md
   - Gemfile

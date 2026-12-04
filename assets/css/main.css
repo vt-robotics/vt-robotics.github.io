@@ -144,21 +144,22 @@ small, .small { font-size: 0.8rem; }
 }
 
 /* ---------- Home page panels ---------- */
-/* Three cards under the welcome text (listed in _data/home_panels.yml). Each is
+/* Four cards under the welcome text (listed in _data/home_panels.yml). Each is
    maroon on top, with the title, and pale below, with a short description and
    an arrow, split by a thin orange line. On hover or keyboard focus the maroon
    slides down to fill the card. Nothing appears or disappears; only the color
-   changes, and the card never changes size. */
+   changes, and the card never changes size.
+   The cards sit two by two; phones stack them (see the end of this section). */
 .panels { margin: 1.75rem 0 1.5rem; }
 .panels ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* The grid stretches the three cards to the same height. */
+/* The grid stretches the cards in a row to the same height. */
 .panels li { display: grid; min-width: 0; }
 
 .panel {
@@ -222,7 +223,7 @@ small, .small { font-size: 0.8rem; }
   flex: none;
   width: 1.25rem;
   height: 0.75rem;
-  margin-top: auto;             /* arrows line up along the bottom of all three cards */
+  margin-top: auto;             /* arrows line up along the bottom of the cards */
   color: var(--maroon);
   transition: transform 200ms ease-out;
 }
@@ -273,6 +274,18 @@ small, .small { font-size: 0.8rem; }
 /* Narrower screens: slightly slimmer margins inside the cards. */
 @media (max-width: 48em) {
   .panel-head, .panel-face { padding-left: 0.9rem; padding-right: 0.9rem; }
+}
+
+/* Two by two, on anything wider than a phone. The cards are wide, so they get
+   more room inside and larger words, the arrow sits in the far corner, and both
+   rows are the same height. Phones keep the stacked rows below. */
+@media (min-width: 32.01em) {
+  .panels ul { grid-auto-rows: 1fr; }
+  .panel-head { padding: 1.2rem 1.25rem 1.1rem; }
+  .panel-title { font-size: 1.5rem; }
+  .panel-face { padding: calc(0.9rem + 4px) 1.25rem 1rem; }
+  .panel-desc { font-size: 1rem; }
+  .panel-arrow { align-self: flex-end; }
 }
 
 /* Phones: the cards stack into short rows. The maroon moves to the left side,
@@ -513,6 +526,109 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 }
 .editions .year { font-weight: bold; flex: none; width: 3rem; }
 .editions .details { flex: 1 1 16rem; min-width: 0; }
+
+/* ---------- Blog ---------- */
+/* The blog page (blog.html), the card for each post (_includes/blog-entry.html),
+   and the page for one post (_layouts/post.html). */
+.blog-intro { margin-bottom: 1.75rem; }
+
+.posts {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+/* The date and the kind of post ("Tutorial", "Video"): small, gray, and in
+   Georgia, like the course numbers on the Courses page. A dot goes between items. */
+.post-meta {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--footer-text);
+}
+.post-meta { margin: 0 0 0.35rem; }
+.post-meta > * + *::before { content: "\00b7"; margin: 0 0.45em; }
+
+/* The title is the main link: dark, and maroon when hovered or focused. */
+.post-title { margin: 0 0 0.3rem; }
+.post-title a { color: var(--text); text-decoration: none; }
+.post-title a:hover, .post-title a:focus-visible { color: var(--maroon); text-decoration: underline; }
+
+.post-authors { font-size: 0.875rem; line-height: 1.35; margin-bottom: 0.6rem; }
+.post-more { margin-bottom: 0; }
+
+/* The website a link post goes to, then a small arrow pointing up and out.
+   The arrow never wraps onto a line of its own. */
+.ext { white-space: nowrap; }
+.ext svg {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: 0.25em;
+  vertical-align: 0.02em;
+}
+
+/* The picture is a 16:9 .media box (see Courses), linked to the post as well. */
+.post-media:hover .play { background: var(--maroon); }
+
+/* One pale card per post, like the Courses page and the Stanford AI
+   Lab blog. Text on the left, the picture on the right. */
+.posts--cards > li { margin-bottom: 1rem; }
+.posts--cards .post {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--footer-rule);
+  border-radius: 14px;
+  background: var(--footer-bg);
+}
+.posts--cards .post-text { flex: 1 1 0; min-width: 0; }
+/* Share of the card given to the picture. */
+.posts--cards .post-media { flex: none; width: 40%; }
+.posts--cards .post-summary { font-size: 0.875rem; line-height: 1.4; margin-bottom: 0.75rem; }
+/* A thin rule above the link, as on the Stanford cards. */
+.posts--cards .post-more { padding-top: 0.5rem; border-top: 1px solid var(--sponsor-rule); }
+
+/* On a narrow screen the card stacks, with the picture on top so the link
+   still ends the card. */
+@media (max-width: 36em) {
+  .posts--cards .post { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .posts--cards .post-media { width: 100%; order: -1; }
+}
+
+/* The page for one post: a link back, the title, authors and date, a rule,
+   the picture, then the post. */
+.post-back { margin: 0 0 1.25rem; font-size: 0.875rem; }
+.post-back a { color: var(--footer-text); text-decoration: none; }
+.post-back a:hover, .post-back a:focus-visible { color: var(--maroon); text-decoration: underline; }
+.post-page-head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.post-page-head h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+.post-page-head .post-authors { font-size: 1rem; margin-bottom: 0.25rem; }
+.post-page-head .post-meta { margin: 0; }
+.post-page-image { margin: 0 0 1.5rem; }
+.post-page-image img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--placeholder);
+}
+/* Inside the post: subheadings, pictures and captions. */
+.post-body h2, .post-body h3 { margin-top: 1.75rem; }
+.post-body figure { margin: 1.5rem 0; }
+.post-body img { display: block; border-radius: 10px; }
+.post-body figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--footer-text);
+}
+.post-body .post-more { margin-top: 1.5rem; }
 
 /* ---------- Footer ---------- */
 .site-footer {

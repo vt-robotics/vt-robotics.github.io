@@ -1,10 +1,10 @@
-# The row of panels on the home page, left to right.
+# The panels on the home page, in reading order (left to right, then top to bottom).
 #
 #   title: the word on the maroon part of the panel (keep it to one short word)
 #   url:   the page the panel opens
 #   text:  one short line under the title (a few words)
 #
-# The layout is built for three panels.
+# The layout is built for four panels, two by two.
 
 - title: People
   url: /people/
@@ -17,3 +17,7 @@
 - title: VRS
   url: /vrs/
   text: Join the annual Virginia Robotics Symposium
+
+- title: Blog
+  url: /blog/
+  text: Read stories from our students and faculty

@@ -1,0 +1,42 @@
+{% comment %}
+  One card in the list of blog posts on blog.html.
+    post: the post (a file in _posts/)
+
+  The title is the main link. A post with "link" goes straight to that address,
+  and its website is named beside a small arrow so readers know they are leaving
+  this site. Links open in the same tab, like every other link on the site.
+  The picture links to the same place for mouse users; it is skipped by the
+  keyboard and by screen readers, so each entry has one link at its title.
+{% endcomment %}
+{% assign p = include.post %}
+
+{% if p.link %}
+  {% assign href = p.link %}
+  {% assign domain = p.link | split: "//" | last | split: "/" | first | remove_first: "www." %}
+  {% assign label = p.link_label | default: domain %}
+{% else %}
+  {% assign href = p.url | relative_url %}
+{% endif %}
+
+<article class="post">
+  <div class="post-text">
+    <p class="post-meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}</p>
+    <h2 class="post-title"><a href="{{ href }}">{{ p.title }}</a></h2>
+    {% if p.authors %}<p class="post-authors">{{ p.authors | join: ", " }}</p>{% endif %}
+    {% if p.summary %}<p class="post-summary">{{ p.summary }}</p>{% endif %}
+    <p class="post-more">
+      {%- if p.link -%}
+        <a href="{{ href }}">Visit <span class="ext">{{ label }}<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      {%- else -%}
+        <a href="{{ href }}">Read more<span class="visually-hidden">: {{ p.title }}</span></a>
+      {%- endif -%}
+    </p>
+  </div>
+  {% comment %} The picture, always 16:9. A post whose kind is "Video" gets a play button over it. {% endcomment %}
+  {% if p.image -%}
+  <a class="media post-media" href="{{ href }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="640" height="360" loading="lazy">
+    {%- if p.kind == "Video" %}<span class="play"></span>{% endif %}
+  </a>
+  {%- endif %}
+</article>

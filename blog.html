@@ -1,0 +1,21 @@
+---
+layout: default
+title: Blog
+description: Stories from the students and faculty of VT Robotics, newest first.
+permalink: /blog/
+---
+
+<h1>VT Robotics Blog</h1>
+
+<p class="blog-intro">Stories from the students and faculty of VT Robotics.</p>
+
+{% comment %} The posts are the files in _posts/, newest first. Each card is drawn by _includes/blog-entry.html. {% endcomment %}
+{% if site.posts.size == 0 %}
+<p>No posts yet.</p>
+{% else %}
+<ul class="posts posts--cards">
+  {% for post in site.posts %}
+  <li>{% include blog-entry.html post=post %}</li>
+  {% endfor %}
+</ul>
+{% endif %}

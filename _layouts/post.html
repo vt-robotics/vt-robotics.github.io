@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% comment %}
+  The page for one blog post (a file in _posts/). A link back to the blog, the title,
+  authors and date, a rule, the picture, and then the post itself. A post with "link"
+  ends with a link to that website; if it has no text of its own, its summary is shown.
+{% endcomment %}
+{% if page.link %}
+  {% assign domain = page.link | split: "//" | last | split: "/" | first | remove_first: "www." %}
+  {% assign label = page.link_label | default: domain %}
+{% endif %}
+{% assign body = content | strip %}
+
+<article class="post-page">
+  <p class="post-back"><a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">&larr;</span> VT Robotics Blog</a></p>
+
+  <header class="post-page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.authors %}<p class="post-authors">{{ page.authors | join: ", " }}</p>{% endif %}
+    <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.kind %}<span>{{ page.kind }}</span>{% endif %}</p>
+  </header>
+
+  {% if page.image %}
+  <figure class="post-page-image">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="640" height="360">
+  </figure>
+  {% endif %}
+
+  <div class="post-body">
+    {% if body != "" %}
+    {{ content }}
+    {% elsif page.summary %}
+    <p>{{ page.summary }}</p>
+    {% endif %}
+
+    {% if page.link %}
+    <p class="post-more"><a href="{{ page.link }}">Visit <span class="ext">{{ label }}<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+    {% endif %}
+  </div>
+</article>
