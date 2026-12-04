@@ -1,0 +1,19 @@
+# The row of panels on the home page, left to right.
+#
+#   title: the word on the maroon part of the panel (keep it to one short word)
+#   url:   the page the panel opens
+#   text:  one short line under the title (a few words)
+#
+# The layout is built for three panels.
+
+- title: People
+  url: /people/
+  text: Meet our robotics faculty
+
+- title: Courses
+  url: /courses/
+  text: Explore our robotics courses
+
+- title: VRS
+  url: /vrs/
+  text: Join the annual Virginia Robotics Symposium

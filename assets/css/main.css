@@ -142,6 +142,164 @@ small, .small { font-size: 0.8rem; }
   background: var(--placeholder);
 }
 
+/* ---------- Home page panels ---------- */
+/* Three cards under the welcome text (listed in _data/home_panels.yml). Each is
+   maroon on top, with the title, and pale below, with a short description and
+   an arrow, split by a thin orange line. On hover or keyboard focus the maroon
+   slides down to fill the card. Nothing appears or disappears; only the color
+   changes, and the card never changes size. */
+.panels { margin: 1.75rem 0 1.5rem; }
+.panels ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The grid stretches the three cards to the same height. */
+.panels li { display: grid; min-width: 0; }
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;           /* keeps the sliding maroon clipped to the round corners */
+  border-radius: 14px;
+  background: var(--footer-bg);
+  box-shadow: inset 0 0 0 1px var(--footer-rule);
+  color: var(--text);
+  text-decoration: none;
+}
+.panel:hover, .panel:focus-visible { color: var(--text); }
+.panel:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+
+/* Maroon top. The title stays on one line, so the split is level across the row. */
+.panel-head {
+  display: block;
+  padding: 1.05rem 1rem 0.95rem;
+  background: var(--maroon);
+  color: #fff;
+}
+.panel-title {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Pale bottom: the description and the arrow. */
+.panel-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 5.75rem;
+  overflow: hidden;             /* hides the maroon while it waits above */
+}
+/* The text is drawn twice, dark and white (see index.html). Both copies use this
+   rule, so they wrap the same way. The top padding includes the 4px orange line. */
+.panel-face {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(0.8rem + 4px) 1rem 0.9rem;
+}
+.panel-desc {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.panel-arrow {
+  display: block;
+  flex: none;
+  width: 1.25rem;
+  height: 0.75rem;
+  margin-top: auto;             /* arrows line up along the bottom of all three cards */
+  color: var(--maroon);
+  transition: transform 200ms ease-out;
+}
+.panel-arrow svg { display: block; width: 100%; height: 100%; }
+
+/* The maroon that slides down. At rest only its orange bottom edge shows, as the
+   line between the two colors. */
+.panel-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--maroon);
+  transform: translateY(calc(-100% + 4px));
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.panel-fill::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--orange);
+}
+/* The white copy moves the opposite way by the same amount, so it stays exactly
+   on top of the dark copy while the maroon passes over. */
+.panel-face-rev {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  transform: translateY(calc(100% - 4px));
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.panel-face-rev .panel-arrow { color: #fff; }
+
+/* Filled: on hover (only where there is a pointer, so a tap on a phone does not
+   leave a card stuck) and on keyboard focus. */
+@media (hover: hover) {
+  .panel:hover .panel-fill,
+  .panel:hover .panel-face-rev { transform: none; }
+  .panel:hover .panel-arrow { transform: translateX(0.3rem); }
+}
+.panel:focus-visible .panel-fill,
+.panel:focus-visible .panel-face-rev { transform: none; }
+.panel:focus-visible .panel-arrow { transform: translateX(0.3rem); }
+
+/* Narrower screens: slightly slimmer margins inside the cards. */
+@media (max-width: 48em) {
+  .panel-head, .panel-face { padding-left: 0.9rem; padding-right: 0.9rem; }
+}
+
+/* Phones: the cards stack into short rows. The maroon moves to the left side,
+   the description sits to its right, and the orange line stands upright. */
+@media (max-width: 32em) {
+  .panels ul { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .panel { grid-template-rows: none; grid-template-columns: 7rem minmax(0, 1fr); }
+  .panel-head { display: flex; align-items: center; padding: 0.8rem 0.9rem; }
+  .panel-title { font-size: 1.2rem; }
+  .panel-body { min-height: 3.75rem; }
+  .panel-face {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 0.75rem calc(0.9rem + 4px);
+  }
+  .panel-desc { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 0.9375rem; }
+  .panel-arrow { margin: 0; }
+  .panel-fill { transform: translateX(calc(-100% + 4px)); }
+  .panel-fill::after { top: 0; left: auto; width: 4px; height: auto; }
+  .panel-face-rev { transform: translateX(calc(100% - 4px)); }
+}
+
+/* Visitors who ask their device for less motion get the change at once. */
+@media (prefers-reduced-motion: reduce) {
+  .panel-fill, .panel-face-rev, .panel-arrow { transition: none; }
+}
+
 /* ---------- People ---------- */
 /* Page heading on the left, sort control on the right. */
 .page-head {

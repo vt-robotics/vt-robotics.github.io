@@ -9,6 +9,7 @@ The site is built with [Jekyll](https://jekyllrb.com/). GitHub Pages builds it o
 | --- | --- |
 | Faculty on the People page | `_data/people.yml` (portraits go in `assets/images/people/`) |
 | Home page text and photo | `index.html` (photo in `assets/images/`) |
+| The three panels on the home page | `_data/home_panels.yml` |
 | Symposium page | `vrs.html` |
 | Header, navigation, footer | `_layouts/default.html` |
 | Fonts, colors, spacing | `assets/css/main.css` |
