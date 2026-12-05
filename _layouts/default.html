@@ -48,7 +48,7 @@
   {%- if content contains '<video' %}
 
   <script>
-    // Videos that play by themselves (the home page video, the looping clips on the
+    // Videos that play by themselves (the home page video, any looping clip on the
     // Courses page): visitors who ask their device for less motion get a still
     // picture with a play button instead. Only pages with a video get this.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

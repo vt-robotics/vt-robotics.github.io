@@ -42,7 +42,7 @@
   name: Robotics and Automation
   description: >-
     Advance your mathematical foundations for robot arms and mobile systems. 
-    Differential kinematics, Lagrangian dynamics, nonlinear and Lyapunov-based control, redundancy resolution, control barrier functions.
+    Differential kinematics, Lagrangian dynamics, nonlinear and Lyapunov-based control, redundancy resolution, safety and control barrier functions.
   image: /assets/images/courses/me5704.jpg
   image_alt: Robot arm reaching for a whiteboard.
 
@@ -51,10 +51,8 @@
   description: >-
     Design robots that work with people.
     Agentic policies, imitation learning, human models, shared autonomy, assistive robotics, game theory, communication, user study design.
-  video: /assets/video/me4824.mp4
-  video_poster: /assets/images/courses/me4824-poster.jpg
-  video_alt: Examples of course final projects.
-  video_loop: true
+  image: /assets/images/courses/me4824.jpg
+  image_alt: A student using augmented reality to collaborate with a robot arm.
 
 - number: ME 6604
   name: Model Predictive Control for Agile Robots
