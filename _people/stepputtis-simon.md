@@ -7,4 +7,9 @@ area: Robot Learning
 website: https://tealab.ai/
 website_label: TEA Lab
 picture: /assets/images/people/simon_stepputtis.jpg
+links:
+  - label: Department profile
+    url: https://me.vt.edu/people/faculty/stepputtis-simon.html
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=WUQgzsAAAAAJ
 ---

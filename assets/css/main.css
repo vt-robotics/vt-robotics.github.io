@@ -37,7 +37,8 @@
 :root {
   --text: #333;
   --maroon: #861f41;        /* Virginia Tech Chicago maroon */
-  --orange: #ff9900;        /* rgb(255, 153, 0), the orange used on collab.me.vt.edu */
+  --orange: #ff9900;        /* rgb(255, 153, 0), the orange used on collab.me.vt.edu; for lines and bars */
+  --orange-text: #c64d00;   /* orange for text and outlines: Virginia Tech impact orange (#ca4f00), a touch darker so it reads well on the gray cards too */
   --rule: #333;
   --footer-text: #6b6b6b;
   --footer-bg: #fafafa;
@@ -65,6 +66,7 @@ html { scrollbar-gutter: stable; }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;       /* the visible height on phones, whose toolbars 100vh ignores; older browsers keep 100vh */
   display: flex;
   flex-direction: column;
   font-family: var(--font);
@@ -95,15 +97,13 @@ ul, ol { padding-left: 2rem; }
 img, video { max-width: 100%; height: auto; }
 
 a {
-  color: var(--orange);
+  color: var(--maroon);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
-a:hover, a:focus-visible { color: var(--maroon); }
-a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-
-small, .small { font-size: 0.8rem; }
+a:hover, a:focus-visible { color: var(--orange-text); }
+a:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
 
 .visually-hidden {
   position: absolute;
@@ -127,16 +127,26 @@ small, .small { font-size: 0.8rem; }
   gap: 0.25rem 1.5rem;
 }
 .site-header a { color: var(--text); text-decoration: none; }
-.site-header a:hover, .site-header a:focus-visible { color: var(--orange); }
+.site-header a:hover, .site-header a:focus-visible { color: var(--orange-text); }
 
 /* The logo is the link home. Change its size here; the width follows. */
 .site-logo { display: block; }
 .site-logo svg { display: block; height: 4.5rem; width: auto; }
 .site-logo:hover, .site-logo:focus-visible { opacity: 0.88; }
-.site-nav { display: flex; align-items: center; gap: 1rem; }
+/* The menu stays on one line while it fits. When it does not (a narrow screen,
+   larger text, zoom), it wraps onto a second line. Blog and the LinkedIn icon
+   are grouped in a <span> so they move down together, never the icon alone. */
+.site-nav, .site-nav span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
 .site-nav .icon-link { display: flex; }
 .site-nav .icon-link svg { width: 1.1rem; height: 1.1rem; }
-.site-nav a[aria-current="page"] { color: var(--maroon); }
+.site-nav a[aria-current] { color: var(--maroon); }
+/* On touch screens, make each menu link easier to hit: invisible padding (cancelled
+   by a negative margin, so nothing moves) makes the links 2.75rem (44px) tall and
+   the icon 2.75rem square, without reaching into the logo or a neighbouring link. */
+@media (pointer: coarse) {
+  .site-nav a { padding: 0.25rem 0 0.75rem; margin: -0.25rem 0 -0.75rem; }
+  .site-nav .icon-link { padding: 0.575rem 0.825rem 1.075rem; margin: -0.575rem -0.825rem -1.075rem; }
+}
 
 /* ---------- Main ---------- */
 .site-main { flex: 1 0 auto; padding: 1rem 0 2rem; }
@@ -293,22 +303,24 @@ small, .small { font-size: 0.8rem; }
   .panel-arrow { align-self: flex-end; }
 }
 
-/* Phones: the cards stack into short rows. The maroon moves to the left side,
-   the description sits to its right, and the orange line stands upright. */
+/* Phones: the cards stack in one column, each with its arrow beside the
+   description (or below it, if a long word would not fit beside the arrow). */
 @media (max-width: 32em) {
   .panels ul { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-  .panel { grid-template-rows: none; grid-template-columns: 7rem minmax(0, 1fr); }
-  .panel-head { display: flex; align-items: center; padding: 0.8rem 0.9rem; }
   .panel-title { font-size: 1.2rem; }
   .panel-body { min-height: 3.75rem; }
-  .panel-face {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem 0.75rem calc(0.9rem + 4px);
-  }
-  .panel-desc { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 0.9375rem; }
+  .panel-face { flex-flow: row wrap; align-items: center; gap: 0.75rem; }
+  .panel-desc { flex: 1 1 0; margin: 0; font-size: 0.9375rem; }
   .panel-arrow { margin: 0; }
+}
+/* Most phones: each card is a short row. The maroon moves to the left side, the
+   description sits to its right, and the orange line stands upright. When the
+   screen is narrow for its text size (large text or zoom), the maroon stays on
+   top instead, so the description has the full width of the card. */
+@media (min-width: 20em) and (max-width: 32em) {
+  .panel { grid-template-rows: none; grid-template-columns: 7rem minmax(0, 1fr); }
+  .panel-head { display: flex; align-items: center; padding: 0.8rem 0.9rem; }
+  .panel-face { padding: 0.75rem 1rem 0.75rem calc(0.9rem + 4px); }
   .panel-fill { transform: translateX(calc(-100% + 4px)); }
   .panel-fill::after { top: 0; left: auto; width: 4px; height: auto; }
   .panel-face-rev { transform: translateX(calc(100% - 4px)); }
@@ -381,7 +393,9 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   font-size: 0.875rem;
 }
 .sort[hidden] { display: none; }
-.sort button {
+/* The sort buttons are plain words. These rules also style the buttons under the
+   photos on the VRS page (.vrs-bar), which are made to look the same. */
+.sort button, .vrs-bar button {
   padding: 0;
   border: 0;
   background: none;
@@ -389,10 +403,19 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   color: var(--text);
   cursor: pointer;
 }
-.sort button:hover, .sort button:focus-visible { color: var(--orange); }
-.sort button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-/* The sort in use is maroon and underlined, like the current page in the header. */
-.sort button[aria-pressed="true"] {
+.sort button:focus-visible, .vrs-bar button:focus-visible { color: var(--orange-text); outline: 2px solid var(--orange-text); outline-offset: 2px; }
+/* Orange on hover only where there is a pointer, so a tapped button does not stay orange. */
+@media (hover: hover) {
+  .sort button:hover, .vrs-bar button:hover { color: var(--orange-text); }
+}
+/* On a touch screen each button takes taps from a 44px-tall area around its word,
+   without moving anything: the padding is cancelled by an equal negative margin. */
+@media (pointer: coarse) {
+  .sort button { padding: 0.7em 0.3em; margin: -0.7em -0.3em; }
+}
+/* The sort in use, and the year on show on the VRS page, are maroon and
+   underlined, like the current page in the header. */
+.sort button[aria-pressed="true"], .vrs-years button[aria-pressed="true"] {
   color: var(--maroon);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -413,108 +436,82 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 /* The portrait links to the person's page, like the name (see people.html). */
 .person-photo { flex: none; display: block; }
 .person-photo img { display: block; }
-.person img {
+/* Portraits, here and on each person's own page: 3:4 with round corners, gray
+   until the picture arrives. Only the width differs. */
+.person img, .profile-head img {
   flex: none;
-  width: 150px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 10px;
   background: var(--placeholder);
 }
+.person img { width: 150px; }
 .person div { min-width: 0; }
 .person h2 { margin-top: 0.75rem; }
 /* The name is the main link: dark, and maroon when hovered or focused, like
    the titles on the Blog page. */
 .person h2 a { color: var(--text); text-decoration: none; }
 .person h2 a:hover, .person h2 a:focus-visible { color: var(--maroon); text-decoration: underline; }
-/* Title and department, research area, and the lab button are all slightly
-   smaller than body text, and the same size as each other. */
-.person p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
-.person .lab { margin-top: 0.75rem; }
+/* Title and department, and research area, are slightly smaller than body
+   text; the lab button below them is a little smaller again. The same on each
+   person's own page. */
+.person p, .profile-head p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
+.person .lab, .profile-head .lab { margin-top: 0.75rem; }
 
 /* The lab button, on the People page and on each person's own page
-   (_includes/lab-button.html), in the colors of the home page panels: the lab's name in white
-   on maroon, then a short end cap with an arrow, split by a thin orange line. On
-   hover or keyboard focus the orange line widens to fill the end cap, and the
-   arrow turns maroon and moves a little to the right. The button is as wide as
-   the name; a long name wraps onto two lines and the end cap stays beside it.
-   Its sizes are in em, so the whole button grows and shrinks with its words. */
+   (_includes/lab-button.html), in the colors of the home page panels: the lab's
+   name in white on maroon, with a thin upright orange bar on its left edge, like
+   the orange line on the home page panels on a phone. On hover or keyboard focus
+   the bar widens into the room kept for it on the left, so the button never
+   changes size and the name holds still. The bar is an orange stripe painted
+   on the maroon, so the round corners trim it like the rest of the button.
+   The button is as wide as the name and always one line; a name too long for
+   the column ends in "...". Its sizes are in em, so it grows with its words. */
 :is(.person, .profile-head) .lab a {
-  display: flex;
+  display: block;
   width: fit-content;
   max-width: 100%;
+  padding: 0.4em 0.8em 0.4em 1.2em;     /* the left side holds the widened bar */
   overflow: hidden;
-  isolation: isolate;           /* keeps the orange clipped to the round corners */
-  border-radius: 10px;          /* the same corners as the portraits */
-  background: var(--maroon);
+  border-radius: 10px;                  /* the same corners as the portraits */
+  background: linear-gradient(var(--orange), var(--orange)) left / 4px 100% no-repeat var(--maroon);
   color: #fff;
+  font-size: 0.8125rem;
   font-weight: bold;
   line-height: 1.25;
   letter-spacing: 0.01em;
   text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: background-size 200ms ease-out;
 }
-:is(.person, .profile-head) .lab a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
-.lab-name {
-  min-width: 0;
-  padding: 0.45em 0.8em;
-  overflow-wrap: break-word;
-  text-wrap: balance;           /* a name on two lines gets two even lines */
-}
-/* The end cap. Its orange left edge is the front of an orange fill that waits
-   just out of sight, like the maroon on the home page panels. */
-.lab-cap {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(2.4em + 4px);
-  padding-left: 4px;            /* centers the arrow beside the orange line */
-  overflow: hidden;
-  color: #fff;
-  transition: color 200ms ease-out;
-}
-.lab-cap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--orange);
-  transform: translateX(calc(-100% + 4px));
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.lab-cap svg {
-  position: relative;           /* keeps the arrow on top of the orange */
-  display: block;
-  width: 1.25em;
-  height: 0.75em;
-  transition: transform 200ms ease-out;
-}
-
-/* Filled: on hover (only where there is a pointer, so a tap on a phone does not
-   leave a button stuck) and on keyboard focus. */
+/* Wider bar: on hover (only where there is a pointer, so a tap on a phone does
+   not leave a button stuck) and on keyboard focus. */
 @media (hover: hover) {
-  :is(.person, .profile-head) .lab a:hover .lab-cap { color: var(--maroon); }
-  :is(.person, .profile-head) .lab a:hover .lab-cap::before { transform: none; }
-  :is(.person, .profile-head) .lab a:hover .lab-cap svg { transform: translateX(0.2em); }
+  :is(.person, .profile-head) .lab a:hover { background-size: 0.7em 100%; }
 }
-:is(.person, .profile-head) .lab a:focus-visible .lab-cap { color: var(--maroon); }
-:is(.person, .profile-head) .lab a:focus-visible .lab-cap::before { transform: none; }
-:is(.person, .profile-head) .lab a:focus-visible .lab-cap svg { transform: translateX(0.2em); }
+:is(.person, .profile-head) .lab a:focus-visible {
+  background-size: 0.7em 100%;
+  outline: 3px solid var(--maroon);
+  outline-offset: 3px;
+}
 
 /* Visitors who ask their device for less motion get the change at once. */
 @media (prefers-reduced-motion: reduce) {
-  .lab-cap, .lab-cap::before, .lab-cap svg { transition: none; }
+  :is(.person, .profile-head) .lab a { transition: none; }
 }
 
 @media (max-width: 32em) {
   .person { gap: 1rem; }
   .person img { width: 96px; }
   .person h2 { margin-top: 0; }
-  /* A little less room inside the button, so every lab name fits on one line on
-     most phones. On the narrowest ones a long name wraps onto two centered lines. */
-  :is(.person, .profile-head) .lab a { letter-spacing: 0; }
-  .lab-name { padding: 0.45em 0.55em; text-align: center; }
-  .lab-cap { width: calc(2em + 4px); }
+  /* Slightly smaller words and less room inside the button, so a 29-letter lab
+     name fits beside the portrait from 360px wide. */
+  :is(.person, .profile-head) .lab a {
+    padding: 0.45em 0.6em 0.45em 1.05em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
 }
 
 /* ---------- Page for one person ---------- */
@@ -524,25 +521,19 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
    courses, if the person has them. */
 .profile-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
-.profile-head img {
-  flex: none;
-  width: 180px;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--placeholder);
-}
-.profile-head > div { min-width: 0; }
+/* The portrait, the rank, department and research area (slightly smaller than
+   body text), and the lab button are styled with the People page's, above.
+   Only the portrait's width is set here. */
+.profile-head img { width: 180px; }
+/* The text takes the room beside the portrait, or moves below it when that room
+   is too narrow for a few words to a line (large text or zoom on a phone). */
+.profile-head > div { flex: 1 1 9.5rem; min-width: 0; }
 .profile-head h1 { margin: 0.5rem 0 0.75rem; }
-/* Rank, department, research area and the lab button are slightly smaller
-   than body text, as on the People page. The button itself is styled with the
-   People page's, above. */
-.profile-head p { font-size: 0.875rem; line-height: 1.3; margin-bottom: 0.5rem; }
-.profile-head .lab { margin-top: 0.75rem; }
 /* Other links (Google Scholar and so on) sit side by side and wrap as needed. */
 .profile-links {
   display: flex;
@@ -573,23 +564,25 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 }
 
 /* ---------- Courses ---------- */
-/* Each course is a card: text on the left, one picture or video on the right. */
+/* Each course is a card: text on the left, one picture or video on the right.
+   Each post on the Blog page is the same card (.posts--cards .post), so these
+   rules for the card and its text also style those. */
 .courses {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
 }
-.course {
+.course, .posts--cards .post {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  margin-bottom: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--footer-rule);
   border-radius: 14px;
   background: var(--footer-bg);
 }
-.course-text { flex: 1 1 0; min-width: 0; }
+.course { margin-bottom: 1rem; }
+.course-text, .posts--cards .post-text { flex: 1 1 0; min-width: 0; }
 /* Share of the card given to the picture or video. */
 .course-media { flex: none; width: 48%; }
 /* The course name, then its number(s) on a second line: smaller, gray, and in
@@ -650,9 +643,10 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 }
 .media-youtube:hover .play, .media-youtube:focus-visible .play { background: var(--maroon); }
 
-/* On a narrow screen the picture or video drops below the text. */
+/* On a narrow screen the card stacks: the picture or video drops below the
+   text (on the Blog page it goes on top instead; see Blog). */
 @media (max-width: 36em) {
-  .course { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .course, .posts--cards .post { flex-direction: column; align-items: stretch; gap: 0.75rem; }
   .course-media { width: 100%; }
 }
 
@@ -673,6 +667,87 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .editions .year { font-weight: bold; flex: none; width: 3rem; }
 .editions .details { flex: 1 1 16rem; min-width: 0; }
 
+/* ---------- Symposium photos (VRS page) ---------- */
+/* _includes/vrs-photos.html: one photo at a time in a 3:2 box with the round
+   corners and gray placeholder of the other pictures, and one slim row of
+   controls below it. Nothing is ever drawn over the photo. */
+.vrs-photos { margin: 1.75rem 0; }
+.vrs-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--placeholder);
+  touch-action: pan-y;          /* a sideways swipe changes the photo, not the page */
+}
+/* Two pictures, one on top of the other. The new one fades in on top; the old
+   one stays underneath until the fade is over, then goes, so the gray never
+   shows between photos. */
+.vrs-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s 600ms;
+}
+.vrs-frame img.is-on {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+}
+.vrs-frame img.is-new { animation: vrs-fade 600ms ease-in-out; }
+@keyframes vrs-fade { from { opacity: 0; } }
+
+/* The row below: years on the left, in the style of the sort control on the
+   People page; previous, position, next and pause on the right. Every button
+   is 44px square or more for a thumb, though its mark is smaller. Their colors
+   on hover and keyboard focus, and the underline of the year on show, are set
+   with the sort buttons' (see People, above). */
+.vrs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+.vrs-bar[hidden] { display: none; }
+.vrs-years, .vrs-steps { display: flex; align-items: center; }
+.vrs-years { gap: 0.4rem; }
+.vrs-steps { margin-right: -14px; }   /* the pause mark lines up with the photo's right edge */
+.vrs-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.vrs-years button { justify-content: flex-start; }   /* the first year lines up with the photo's left edge */
+.vrs-bar svg { display: block; width: 20px; height: 12px; }
+.vrs-prev svg { transform: scaleX(-1); }
+.vrs-bar [data-pause] svg { width: 12px; }
+.vrs-bar [aria-pressed="true"] .vrs-pause, .vrs-bar [aria-pressed="false"] .vrs-play { display: none; }
+/* The position, "3 / 32", in the small gray Georgia of the dates on the Blog page,
+   nudged down to sit level with the arrows. */
+.vrs-count { margin: 0; padding-top: 0.3em; min-width: 3.75em; text-align: center; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vrs-frame img, .vrs-frame img.is-new { transition: none; animation: none; }
+}
+
+/* A phone held sideways: the photos get narrower, centred in the column, so the
+   photo and its row of buttons fit on the screen together. (svh is the height
+   left by the browser's toolbars; browsers that do not know it use vh.) */
+@media (orientation: landscape) and (max-height: 30em) {
+  .vrs-photos {
+    max-width: calc((100vh - 4rem) * 1.5);
+    max-width: calc((100svh - 4rem) * 1.5);
+    margin-inline: auto;
+  }
+}
+
 /* ---------- Blog ---------- */
 /* The blog page (blog.html), the card for each post (_includes/blog-entry.html),
    and the page for one post (_layouts/post.html). */
@@ -690,8 +765,8 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   line-height: 1.3;
   letter-spacing: 0.02em;
   color: var(--footer-text);
+  margin: 0 0 0.35rem;
 }
-.post-meta { margin: 0 0 0.35rem; }
 .post-meta > * + *::before { content: "\00b7"; margin: 0 0.45em; }
 
 /* The title is the main link: dark, and maroon when hovered or focused. */
@@ -700,6 +775,11 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .post-title a:hover, .post-title a:focus-visible { color: var(--maroon); text-decoration: underline; }
 
 .post-authors { font-size: 0.875rem; line-height: 1.35; margin-bottom: 0.6rem; }
+/* On a phone the list of authors breaks between names, not inside one (unless
+   a name is longer than the line). */
+@media (max-width: 32em) {
+  .post-authors span { display: inline-block; }
+}
 
 /* The website a link post goes to, then a small arrow pointing up and out.
    The arrow never wraps onto a line of its own. */
@@ -716,28 +796,18 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .post-media:hover .play { background: var(--maroon); }
 
 /* One pale card per post, like the Courses page and the Stanford AI
-   Lab blog. Text on the left, the picture on the right. */
+   Lab blog. Text on the left, the picture on the right. The card itself is
+   styled with the course cards (see Courses, above). */
 .posts--cards > li { margin-bottom: 1rem; }
-.posts--cards .post {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--footer-rule);
-  border-radius: 14px;
-  background: var(--footer-bg);
-}
-.posts--cards .post-text { flex: 1 1 0; min-width: 0; }
 /* Share of the card given to the picture. */
 .posts--cards .post-media { flex: none; width: 40%; }
 .posts--cards .post-summary { font-size: 0.875rem; line-height: 1.4; margin-bottom: 0.75rem; }
 /* A thin rule above the link, as on the Stanford cards. */
 .posts--cards .post-more { margin-bottom: 0; padding-top: 0.5rem; border-top: 1px solid var(--sponsor-rule); }
 
-/* On a narrow screen the card stacks, with the picture on top so the link
-   still ends the card. */
+/* On a narrow screen the card stacks (see Courses, above), with the picture on
+   top so the link still ends the card. */
 @media (max-width: 36em) {
-  .posts--cards .post { flex-direction: column; align-items: stretch; gap: 0.75rem; }
   .posts--cards .post-media { width: 100%; order: -1; }
 }
 
@@ -746,6 +816,11 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
 .post-back { margin: 0 0 0.5rem; font-size: 0.875rem; }
 .post-back a { color: var(--footer-text); text-decoration: none; }
 .post-back a:hover, .post-back a:focus-visible { color: var(--maroon); text-decoration: underline; }
+/* On a touch screen the link takes taps from a 44px-tall area; padding on a
+   link inside a line moves nothing. */
+@media (pointer: coarse) {
+  .post-back a { padding: 1em 0; }
+}
 .post-page-head {
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
@@ -781,4 +856,15 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   color: var(--footer-text);
   background: var(--footer-bg);
   border-top: thin solid var(--footer-rule);
+}
+
+/* ---------- Phones: a smaller header and footer ---------- */
+/* On a phone, upright or held sideways, the logo is smaller and the header and
+   footer have less empty space, so more of the page fits on the first screen.
+   Larger screens keep the sizes set above. */
+@media (max-width: 32em), (orientation: landscape) and (max-height: 30em) {
+  .site-header { padding: 1rem 0 0.5rem; }
+  .site-logo svg { height: 3.5rem; }
+  .site-main { padding-top: 0.5rem; }
+  .site-footer { padding-top: 2rem; padding-bottom: 2rem; }
 }

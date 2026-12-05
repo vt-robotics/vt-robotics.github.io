@@ -1,0 +1,136 @@
+{% comment %}
+  Photos from past symposia (listed in _data/vrs_photos.yml), one at a time,
+  each fading in over the last. Below the photo, one slim row: the years on the
+  left, and previous, the position, next and pause on the right. The row is
+  shown by the script below; without JavaScript the first photo of the newest
+  year is a plain picture. The list of photos rides along in data-photos.
+{% endcomment %}
+{% assign first = site.data.vrs_photos.first %}
+{% capture arrow %}<svg viewBox="0 0 20 12" focusable="false" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endcapture %}
+<div class="vrs-photos" data-vrs-photos data-interval="5000" data-year="{{ first.year }}" data-index="0"
+     data-photos="{{ site.data.vrs_photos | jsonify | escape }}" role="group" aria-label="Photos from the symposium">
+  <div class="vrs-frame" data-frame>
+    <img class="is-on" src="{{ '/assets/images/vrs/' | append: first.year | append: '/' | append: first.photos.first.file | relative_url }}" alt="{{ first.photos.first.alt | escape }}" width="1200" height="800">
+  </div>
+  <div class="vrs-bar" hidden>
+    <div class="vrs-years">
+      {% for group in site.data.vrs_photos %}<button type="button" data-year-tab="{{ group.year }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ group.year }}</button>{% endfor %}
+    </div>
+    <div class="vrs-steps">
+      <button type="button" class="vrs-prev" data-prev aria-label="Previous photo">{{ arrow }}</button>
+      <span class="post-meta vrs-count" data-count>1 / {{ first.photos.size }}</span>
+      <button type="button" data-next aria-label="Next photo">{{ arrow }}</button>
+      <button type="button" data-pause aria-label="Pause the photos" aria-pressed="false">
+        <svg class="vrs-pause" viewBox="0 0 12 12" focusable="false" aria-hidden="true"><path d="M3 1v10M9 1v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="vrs-play" viewBox="0 0 12 12" focusable="false" aria-hidden="true"><path d="M2.5 1.5l8 4.5-8 4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // The symposium photos. Each photo shows for data-interval milliseconds, then
+  // the next one of the same year fades in over it; after the last comes the
+  // first again. The change waits while the pointer is over the photo, while a
+  // button in it has keyboard focus, while the tab is hidden, and while the
+  // photos are scrolled out of view. Visitors who ask their device for less
+  // motion start paused, and get each change at once (see main.css).
+  document.querySelectorAll('[data-vrs-photos]').forEach(function (root) {
+    var groups = JSON.parse(root.dataset.photos);
+    var frame = root.querySelector('[data-frame]');
+    var front = frame.querySelector('img');
+    var back = front.cloneNode();
+    var count = root.querySelector('[data-count]');
+    var pauseButton = root.querySelector('[data-pause]');
+    var yearButtons = root.querySelectorAll('[data-year-tab]');
+    // Every photo lives in <folder>/<year>/<file>, beside the first one.
+    var folder = front.getAttribute('src').replace(/[^\/]+\/[^\/]+$/, '');
+    var interval = Number(root.dataset.interval);
+    var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var group = groups[0], index = 0, timer, pointerOver = false, inView = true, touchX = null, touchY;
+
+    // The hidden picture has no description, so screen readers hear one photo.
+    back.className = '';
+    back.alt = '';
+    frame.appendChild(back);
+
+    function address(i) {
+      return folder + group.year + '/' + group.photos[i].file;
+    }
+
+    // Show photo i of the year on show: load it first, then fade it in over
+    // the one on show (or at once, with less motion).
+    function show(i) {
+      index = (i + group.photos.length) % group.photos.length;
+      root.dataset.year = group.year;
+      root.dataset.index = index;
+      count.textContent = (index + 1) + ' / ' + group.photos.length;
+      var wanted = address(index), alt = group.photos[index].alt;
+      var picture = new Image();
+      picture.src = wanted;
+      picture.decode().catch(function () {}).then(function () {
+        if (address(index) !== wanted) return;    // a later choice won
+        var old = front;
+        front = back; back = old;
+        front.src = wanted;
+        front.alt = alt;
+        back.alt = '';
+        back.className = '';
+        front.className = 'is-on is-new';
+        new Image().src = address((index + 1) % group.photos.length);   // fetch the next one early
+      });
+      wait();
+    }
+
+    // Start the wait for the next change again.
+    function wait() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var busy = paused || pointerOver || document.hidden || !inView || root.querySelector(':focus-visible');
+        if (busy) wait(); else show(index + 1);
+      }, interval);
+    }
+
+    function setPaused(value) {
+      paused = value;
+      pauseButton.setAttribute('aria-pressed', String(paused));
+      wait();
+    }
+
+    root.querySelector('[data-prev]').addEventListener('click', function () { show(index - 1); });
+    root.querySelector('[data-next]').addEventListener('click', function () { show(index + 1); });
+    pauseButton.addEventListener('click', function () { setPaused(!paused); });
+    yearButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        group = groups.filter(function (g) { return String(g.year) === button.dataset.yearTab; })[0];
+        yearButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        show(0);
+      });
+    });
+    root.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+
+    // Waiting while a mouse is over the photo (not a finger, which never leaves).
+    // Only the photo counts, not the row of buttons: after a click on a year or
+    // on next, the pointer rests on the button, and the photos should carry on.
+    frame.addEventListener('pointerenter', function (event) { pointerOver = event.pointerType === 'mouse'; });
+    frame.addEventListener('pointerleave', function () { pointerOver = false; wait(); });
+    new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }).observe(root);
+
+    // A sideways swipe across the photo shows the next or previous one.
+    frame.addEventListener('touchstart', function (event) {
+      touchX = event.touches[0].clientX; touchY = event.touches[0].clientY;
+    }, { passive: true });
+    frame.addEventListener('touchend', function (event) {
+      var dx = event.changedTouches[0].clientX - touchX, dy = event.changedTouches[0].clientY - touchY;
+      if (touchX !== null && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+
+    root.querySelector('.vrs-bar').hidden = false;
+    setPaused(paused);
+    new Image().src = address(1 % group.photos.length);
+  });
+</script>

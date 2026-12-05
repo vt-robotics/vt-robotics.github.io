@@ -19,9 +19,10 @@
 #   website_label:  the lab's name, shown as the link, for example "ARCOL Lab";
 #                   defaults to "Lab website" (optional)
 #   picture:        portrait in assets/images/people/ (optional; a gray
-#                   silhouette is shown without one). Shown at 3:4, so a
-#                   head-and-shoulders photo at most 800 pixels tall, saved as
-#                   JPEG, works best.
+#                   silhouette is shown without one). Shown at 3:4, with a
+#                   photo of another shape trimmed around its middle, so a
+#                   head-and-shoulders photo cropped to 3:4, about 800 pixels
+#                   tall, saved as JPEG, works best.
 #
 # Optional extras:
 #   also_known_as:  other spellings of the name, for example with a middle
@@ -54,4 +55,9 @@ area: Legged Robots
 website: https://arcol-lab.github.io/
 website_label: ARCOL Lab
 picture: /assets/images/people/kaveh_hamed.jpg
+links:
+  - label: Department profile
+    url: https://me.vt.edu/people/faculty/akbarihamed-kaveh.html
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=aOboTjAAAAAJ
 ---

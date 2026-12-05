@@ -24,7 +24,7 @@
   <div class="post-text">
     <p class="post-meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}</p>
     <h2 class="post-title"><a href="{{ href }}">{{ p.title }}</a></h2>
-    {% if p.authors %}<p class="post-authors">{{ p.authors | join: ", " }}</p>{% endif %}
+    {% if p.authors %}<p class="post-authors"><span>{{ p.authors | join: ",</span> <span>" }}</span></p>{% endif %}
     {% if p.summary %}<p class="post-summary">{{ p.summary }}</p>{% endif %}
     <p class="post-more">
       {%- if p.link -%}

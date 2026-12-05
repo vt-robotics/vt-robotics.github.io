@@ -1,0 +1,122 @@
+# The photos on the Symposium page (vrs.html), one group per year. The first
+# group in this file is the one shown when the page opens, so keep the newest
+# year at the top.
+#
+#   year:    the year of the symposium, shown on the page
+#   photos:  the photos, in the order they are shown
+#     file:  the file in assets/images/vrs/<year>/
+#     alt:   one sentence describing the photo, for readers who cannot see it
+#
+# Every photo is 3:2 (landscape), at most 1200 x 800 pixels, saved as WebP.
+
+- year: 2026
+  photos:
+    - file: vrs-2026-01.webp
+      alt: The Virginia Robotics Symposium banner outside the Graduate Life Center at Virginia Tech.
+    - file: vrs-2026-02.webp
+      alt: Four attendees talk in front of a projector screen.
+    - file: vrs-2026-03.webp
+      alt: A speaker at the podium beside the Virginia Robotics Symposium banner.
+    - file: vrs-2026-04.webp
+      alt: A speaker presents to a seated audience, with a slide on the screen behind.
+    - file: vrs-2026-05.webp
+      alt: A wide view of the audience during a talk.
+    - file: vrs-2026-06.webp
+      alt: An audience member asks a question with a microphone.
+    - file: vrs-2026-07.webp
+      alt: A speaker at the podium next to the symposium banner.
+    - file: vrs-2026-08.webp
+      alt: The audience watches a presentation, seen from the back of the room.
+    - file: vrs-2026-09.webp
+      alt: A full room of attendees during a talk.
+    - file: vrs-2026-10.webp
+      alt: Attendees fill the room for a talk, seen from the back.
+    - file: vrs-2026-11.webp
+      alt: A student shows a handheld device to two attendees.
+    - file: vrs-2026-12.webp
+      alt: Four attendees pose together by a table near the windows.
+    - file: vrs-2026-13.webp
+      alt: Attendees line up for coffee and lunch.
+    - file: vrs-2026-14.webp
+      alt: Attendees mingle during a break.
+    - file: vrs-2026-15.webp
+      alt: Attendees discuss a research poster.
+    - file: vrs-2026-16.webp
+      alt: A mobile robot with a sensor head, seen up close.
+    - file: vrs-2026-17.webp
+      alt: Two students point at a figure on a research poster.
+    - file: vrs-2026-18.webp
+      alt: A student explains a poster to other attendees.
+    - file: vrs-2026-19.webp
+      alt: A presenter walks attendees through a poster.
+    - file: vrs-2026-20.webp
+      alt: Two attendees talk beside a research poster.
+    - file: vrs-2026-21.webp
+      alt: A crowd at the poster session.
+    - file: vrs-2026-22.webp
+      alt: Attendees talk among the posters near the windows.
+    - file: vrs-2026-23.webp
+      alt: A student kneels beside a mobile robot during a demo, surrounded by onlookers.
+    - file: vrs-2026-24.webp
+      alt: Four attendees in conversation at the poster session.
+    - file: vrs-2026-25.webp
+      alt: Two attendees discuss a poster.
+    - file: vrs-2026-26.webp
+      alt: A student gestures toward a poster while explaining it.
+    - file: vrs-2026-27.webp
+      alt: A presenter explains a poster to an attendee.
+    - file: vrs-2026-28.webp
+      alt: The audience seated for a session, seen from the side.
+    - file: vrs-2026-29.webp
+      alt: A speaker at the podium in front of a slide about search-based planning.
+    - file: vrs-2026-30.webp
+      alt: Four panelists seated on stage beside the symposium banner.
+    - file: vrs-2026-31.webp
+      alt: A group of attendees pose beside the Virginia Robotics Symposium banner.
+    - file: vrs-2026-32.webp
+      alt: Group photo of symposium attendees around the Virginia Robotics Symposium banner.
+
+- year: 2025
+  photos:
+    - file: vrs-2025-01.webp
+      alt: A moderator introduces the panel to the audience.
+    - file: vrs-2025-02.webp
+      alt: Panelists seated on stage as a moderator speaks.
+    - file: vrs-2025-03.webp
+      alt: Panelists laugh during the discussion.
+    - file: vrs-2025-04.webp
+      alt: The audience listens during a talk.
+    - file: vrs-2025-05.webp
+      alt: A panelist speaks into a microphone.
+    - file: vrs-2025-06.webp
+      alt: An audience member stands to ask a question.
+    - file: vrs-2025-07.webp
+      alt: A student points to a poster while explaining it to an attendee.
+    - file: vrs-2025-08.webp
+      alt: Two attendees talk at the poster session.
+    - file: vrs-2025-09.webp
+      alt: A presenter gestures toward a poster in a crowded hall.
+    - file: vrs-2025-10.webp
+      alt: Attendees gather around a poster.
+    - file: vrs-2025-11.webp
+      alt: A student stands with a set of ground robots during a lab demo.
+    - file: vrs-2025-12.webp
+      alt: Two students talk beside a research poster.
+    - file: vrs-2025-13.webp
+      alt: Attendees look at a poster.
+    - file: vrs-2025-14.webp
+      alt: A group of attendees talk between rows of posters.
+    - file: vrs-2025-15.webp
+      alt: Two attendees in conversation at the poster session.
+    - file: vrs-2025-16.webp
+      alt: Two attendees smile for the camera at the poster session.
+    - file: vrs-2025-17.webp
+      alt: A student presents a poster to an attendee.
+    - file: vrs-2025-18.webp
+      alt: Attendees talk and laugh at the poster session.
+    - file: vrs-2025-19.webp
+      alt: A student points out a result on a poster.
+    - file: vrs-2025-20.webp
+      alt: Two attendees talk beside a poster.
+    - file: vrs-2025-21.webp
+      alt: A student explains a poster and a laptop demo to an attendee.

@@ -9,4 +9,11 @@ area: Human-Robot Interaction
 website: https://collab.me.vt.edu/
 website_label: Collab
 picture: /assets/images/people/dylan-losey.jpg
+links:
+  - label: Department profile
+    url: https://me.vt.edu/people/faculty/losey-dylan.html
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=hkmh2uoAAAAJ
+same_as:
+  - https://orcid.org/0000-0002-8787-5293
 ---

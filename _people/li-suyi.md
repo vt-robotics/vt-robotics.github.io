@@ -7,4 +7,9 @@ area: Soft Robots
 website: https://dare.super.site/
 website_label: DARE Lab
 picture: /assets/images/people/suyi-li.jpg
+links:
+  - label: Department profile
+    url: https://me.vt.edu/people/faculty/li-suyi.html
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=hu-rElUAAAAJ
 ---

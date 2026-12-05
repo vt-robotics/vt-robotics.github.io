@@ -27,7 +27,7 @@ permalink: /sitemap.xml
 {%- assign link_only = false %}
 {%- if p.link and post_text == "" %}{% assign link_only = true %}{% endif %}
 {%- unless p.sitemap == false or p.noindex or link_only %}
-  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc><lastmod>{{ p.last_modified_at | default: p.date | date_to_xmlschema }}</lastmod></url>
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc><lastmod>{{ p.date | date_to_xmlschema }}</lastmod></url>
 {%- endunless %}
 {%- endfor %}
 </urlset>

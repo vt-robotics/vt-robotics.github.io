@@ -8,7 +8,7 @@
 {% if c.youtube %}
 <a class="media media-youtube" href="https://www.youtube.com/watch?v={{ yt }}" data-youtube="{{ yt }}" aria-label="Play video: {{ c.youtube_title | default: c.name | escape }}">
   {% comment %} Screen readers announce the link's aria-label, not this alt text; the alt is for search engines. {% endcomment %}
-  <img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="{{ c.youtube_title | default: c.name | escape }}" width="480" height="360" loading="lazy">
+  <img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="{{ c.youtube_title | default: c.name | escape }}" width="480" height="360">
   <span class="play" aria-hidden="true"></span>
 </a>
 {% elsif c.video %}

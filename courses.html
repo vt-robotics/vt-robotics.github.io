@@ -45,7 +45,7 @@ permalink: /courses/
         {%- if course.number %}
         "courseCode": {{ course.number | jsonify }},
         {%- endif %}
-        "description": {{ course.description | strip_html | normalize_whitespace | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | jsonify }},
+        "description": {{ course.description | strip_html | normalize_whitespace | jsonify }},
         "provider": {
           "@type": "CollegeOrUniversity",
           "name": "Virginia Tech",
@@ -74,15 +74,6 @@ permalink: /courses/
     box.className = 'media';
     box.appendChild(frame);
     link.parentNode.replaceChild(box, link);
+    frame.focus();   // keyboard users carry on from the player, not the top of the page
   });
-
-  // Visitors who ask their device for less motion get a still picture with a play button
-  // instead of a looping clip, as on the home page.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.course video[autoplay]').forEach(function (v) {
-      v.removeAttribute('autoplay');
-      v.pause();
-      v.controls = true;
-    });
-  }
 </script>

@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /robots.txt
+---
+{%- comment %}
+  Read by search engines before they visit the site. It only tells them where
+  the list of all pages (sitemap.xml) is. The address comes from "url" in
+  _config.yml.
+{% endcomment -%}
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

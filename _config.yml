@@ -10,9 +10,8 @@ home_title: "Virginia Tech Robotics (VT Robotics): Faculty, Labs, and Courses"
 # One or two sentences shown under the home page in search results, and on any
 # page that has no description of its own.
 description: >-
-  Virginia Tech Robotics (VT Robotics): meet the robotics faculty at Virginia
-  Tech in Blacksburg, find their labs and courses, and follow the Virginia
-  Robotics Symposium.
+  Meet the robotics faculty at Virginia Tech in Blacksburg, find their labs and
+  courses, and follow the Virginia Robotics Symposium.
 url: "https://vtrobotics.io"
 baseurl: ""
 lang: en
@@ -35,10 +34,6 @@ same_as:
 google_site_verification: "tivcxvsJ7obGw2t_B67KixThxQ3EuVnhQUfIk5e_ORs"
 bing_site_verification: ""
 
-# Build settings. This plugin writes robots.txt,
-# which points search engines to sitemap.xml.
-plugins:
-  - jekyll-sitemap
 # Faculty are the files in _people/, one per person. Each one gets a page of
 # its own with an address like /people/losey-dylan/.
 collections:
