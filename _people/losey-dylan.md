@@ -7,6 +7,6 @@ title: Associate Professor
 department: Mechanical Engineering
 area: Human-Robot Interaction
 website: https://collab.me.vt.edu/
-website_label: Collaborative Robotics Lab
+website_label: Collab
 picture: /assets/images/people/dylan-losey.jpg
 ---
