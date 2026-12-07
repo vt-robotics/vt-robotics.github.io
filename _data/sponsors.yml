@@ -10,16 +10,24 @@
 
 - name: Amazon
   logo: amazon.png
-  url: https://www.amazon.science/
+
+- name: Defense Advanced Research Projects Agency
+  logo: darpa.png
 
 - name: Mitsubishi Electric Research Laboratories
   logo: merl.png
-  url: https://www.merl.com/
 
 - name: National Science Foundation
   logo: nsf.png
-  url: https://www.nsf.gov/
+
+- name: Northrop Grumman
+  logo: northrop-grumman.png
+
+- name: Office of Naval Research
+  logo: onr.png
 
 - name: U.S. Department of Agriculture
   logo: usda.png
-  url: https://www.usda.gov/
+
+- name: U.S. Department of Energy
+  logo: doe.png
