@@ -38,6 +38,16 @@
   image: /assets/images/courses/me4584.jpg
   image_alt: Students programming robots.
 
+- number: ME 4044 / ME 5044
+  name: Soft Robotics
+  description: >-
+    Learn about the rapidly emerging field of soft robots.
+    Survey techniques for robot design, fabrication, and control, and build your own soft robot prototypes for manipulation or locomotion tasks.
+  image: /assets/images/courses/me4044.jpg
+  image_alt: Soft swimming robot.
+  website: https://app.notion.com/p/vt-suyili/Soft-Robotics-VT-d1e8e257aa244412a2d0e412810478dd
+  website_label: Course website
+
 - number: ME 5704 / ECE 5704
   name: Robotics and Automation
   description: >-
