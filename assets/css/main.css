@@ -465,14 +465,15 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
    the bar widens into the room kept for it on the left, so the button never
    changes size and the name holds still. The bar is an orange stripe painted
    on the maroon, so the round corners trim it like the rest of the button.
-   The button is as wide as the name and always one line; a name too long for
-   the column ends in "...". Its sizes are in em, so it grows with its words. */
+   The button is as wide as the name; a name too long for the column, such as
+   "Center for Marine Autonomy and Robotics" on a phone, wraps onto a second
+   line and the button grows taller. Its sizes are in em, so it grows with its
+   words. */
 :is(.person, .profile-head) .lab a {
   display: block;
   width: fit-content;
   max-width: 100%;
   padding: 0.4em 0.8em 0.4em 1.2em;     /* the left side holds the widened bar */
-  overflow: hidden;
   border-radius: 10px;                  /* the same corners as the portraits */
   background: linear-gradient(var(--orange), var(--orange)) left / 4px 100% no-repeat var(--maroon);
   color: #fff;
@@ -481,8 +482,7 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   line-height: 1.25;
   letter-spacing: 0.01em;
   text-decoration: none;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;            /* a single very long word still fits */
   transition: background-size 200ms ease-out;
 }
 /* Wider bar: on hover (only where there is a pointer, so a tap on a phone does
