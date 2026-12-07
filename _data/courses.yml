@@ -48,6 +48,14 @@
   website: https://app.notion.com/p/vt-suyili/Soft-Robotics-VT-d1e8e257aa244412a2d0e412810478dd
   website_label: Course website
 
+- number: CS 5624
+  name: Natural Language Processing
+  description: >-
+    How can robots understand, analyze, and generate human language? 
+    A theoretical and methodological introduction to NLP, covering fundamental tasks, statistical and neural learning algorithms, and performance evaluation.
+  image: /assets/images/courses/cs5624.jpg
+  image_alt: A diagram showing how NLP connects language understanding and language generation.
+
 - number: ME 5704 / ECE 5704
   name: Robotics and Automation
   description: >-
