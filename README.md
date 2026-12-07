@@ -118,6 +118,7 @@ What is automatic, and where it lives:
 
 - `_includes/head-seo.html` writes the title, description, address, and sharing picture into every page, along with structured data: the facts search engines read about us (who we are, that we are part of Virginia Tech, where each page sits in the site, and the details of each blog post). The structured data for a person is in `_layouts/person.html`, and for the courses in `courses.html`.
 - `sitemap.xml` is the list of all pages, for search engines. It rebuilds itself on every push. `robots.txt` tells search engines where to find it.
+- The icon shown in browser tabs and beside our name in search results is `assets/images/favicon.svg`, with PNG copies at 48 and 192 pixels and `favicon.ico` in the top folder (16, 32 and 48 pixels) for search engines that only look there. If the icon ever changes, replace all of them.
 - `404.html` is the page shown for an address that does not exist. It reuses the four home-page panels (`_includes/panels.html`).
 - `_headers` tells the web host (Cloudflare) how long browsers may keep fonts, pictures and videos. A replaced picture or video can therefore take up to a week to reach returning visitors; give the file a new name if it must change at once.
 - Google Search Console and Bing Webmaster Tools show how the site does in search. If either asks for an "HTML tag" to prove ownership, paste the code from inside `content="..."` into `google_site_verification` or `bing_site_verification` in `_config.yml`.
