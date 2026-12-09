@@ -72,6 +72,14 @@
   image: /assets/images/courses/me4824.jpg
   image_alt: A student using augmented reality to collaborate with a robot arm.
 
+- number: AOE 5984
+  name: Sequential Decision Making
+  description: >-
+    How should a robot make decisions under uncertainty?
+    Bayesian networks, bandits, Markov decision processes, partial observability, dynamic programming, Monte Carlo tree search, reinforcement learning, game theory.
+  image: /assets/images/courses/aoe5984.jpg
+  image_alt: A wheeled robot choosing between a path into the fog and a longer path around a concrete block toward a lit beacon.
+
 - number: ME 6604
   name: Model Predictive Control for Agile Robots
   description: >-
