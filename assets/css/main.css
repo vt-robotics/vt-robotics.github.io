@@ -582,12 +582,19 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   background: var(--footer-bg);
 }
 .course { margin-bottom: 1rem; }
+/* The courses are grouped under headings: by level, or by department (see
+   courses.html). Each heading sits on a rule, like the top of the People list. */
+.course-group {
+  margin: 1.75rem 0 0.9rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
 .course-text, .posts--cards .post-text { flex: 1 1 0; min-width: 0; }
 /* Share of the card given to the picture or video. */
 .course-media { flex: none; width: 48%; }
 /* The course name, then its number(s) on a second line: smaller, gray, and in
    Georgia so the numbers read as a label rather than part of the title. */
-.course h2 { margin: 0 0 0.2rem; }
+.course h3 { margin: 0 0 0.2rem; }
 .course .course-number {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.75rem;
@@ -596,6 +603,9 @@ a.sponsor:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px;
   color: var(--footer-text);
   margin-bottom: 0.6rem;
 }
+/* In the department view, a course that other departments also list says so on
+   a second line under its number. */
+.course-also { display: block; }
 /* Descriptions are slightly smaller than body text, like the details on the People page.
    The course link stays at body size. */
 .course p { font-size: 0.875rem; line-height: 1.4; margin-bottom: 0.5rem; }

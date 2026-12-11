@@ -1,6 +1,14 @@
-# One entry per course, in the order they should appear.
+# One entry per course. The Courses page puts them in order itself: by level
+# (undergraduate, both, graduate), then by number, lowest first. Courses with
+# the same number keep the order they have here. A course with no number goes
+# last, under "Other". Readers can also sort the page by department; the
+# department names are in _data/departments.yml.
 #
-#   number:       course number, for example "ME 4524"
+#   number:       course number, for example "ME 4524". For a course with
+#                 several numbers, write them all with " / " between them:
+#                 "ME 4824 / ME 5824 / CS 5844". A number below 5000 is
+#                 undergraduate and 5000 or above is graduate, so that course
+#                 is listed as both, and under both ME and CS.
 #   name:         course name
 #   description:  two or three sentences on what students learn
 #   website:      link to the course website or materials (optional)

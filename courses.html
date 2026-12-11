@@ -7,33 +7,100 @@ schema_type: CollectionPage
 permalink: /courses/
 ---
 
-<h1>Courses</h1>
+<div class="page-head">
+  <h1>Courses</h1>
+  <!-- Shown by the script at the bottom of this page; without JavaScript the list stays sorted by level. -->
+  <div class="sort" role="group" aria-label="Sort courses" hidden>
+    <span>Sort by</span>
+    <button type="button" data-sort="level" aria-pressed="true">Level</button>
+    <button type="button" data-sort="department" aria-pressed="false">Department</button>
+  </div>
+</div>
 
-<p>Virginia Tech offers a variety of robotics courses for undergraduate and graduate students. Below we highlight some of the most relevant.</p>
+<p>Virginia Tech offers a variety of robotics courses for undergraduate and graduate students. Below we highlight some of the most relevant. A course with several numbers is one class, listed at more than one level or by more than one department.</p>
 
-<ul class="courses">
-  {% for course in site.data.courses %}
-  <li class="course" id="{{ course.number | default: course.name | slugify }}">
-    <div class="course-text">
-      <h2>{{ course.name }}</h2>
-      {% if course.number %}<p class="course-number">{{ course.number }}</p>{% endif %}
-      <p>{{ course.description }}</p>
-      {% if course.website %}<p class="more"><a href="{{ course.website }}">{{ course.website_label | default: 'Course website' }}</a></p>{% endif %}
-    </div>
-    <div class="course-media">{% include course-media.html course=course %}</div>
-  </li>
-  {% endfor %}
-</ul>
+{% comment %}
+  The order of the page: by level, then lowest course number first. Nothing to
+  edit here; it follows _data/courses.yml.
+
+  A course's level comes from its numbers: below 5000 is undergraduate, 5000
+  and above is graduate, and a course with numbers on both sides (for example
+  "ME 4824 / ME 5824 / CS 5844") is offered at both levels.
+
+  Each course gets a key made of its level (1 undergraduate, 2 both, 3 graduate,
+  4 no number), its lowest number, and its place in _data/courses.yml, for
+  example "2-4824-1006". Sorting the keys puts the levels in order, lower
+  numbers first within a level, and courses with the same number in the file's
+  order.
+{% endcomment %}
+{%- assign keys = "" | split: "" -%}
+{%- for course in site.data.courses -%}
+  {%- assign low = 9999 -%}
+  {%- assign high = 0 -%}
+  {%- assign numbers = course.number | split: "/" -%}
+  {%- for number in numbers -%}
+    {%- assign digits = number | strip | split: " " | last | plus: 0 -%}
+    {%- if digits > 0 and digits < low -%}{%- assign low = digits -%}{%- endif -%}
+    {%- if digits > high -%}{%- assign high = digits -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if high == 0 -%}{%- assign level = 4 -%}
+  {%- elsif high < 5000 -%}{%- assign level = 1 -%}
+  {%- elsif low < 5000 -%}{%- assign level = 2 -%}
+  {%- else -%}{%- assign level = 3 -%}{%- endif -%}
+  {%- assign place = forloop.index0 | plus: 1000 -%}
+  {%- assign key = low | prepend: "0000" | slice: -4, 4 | prepend: "-" | prepend: level | append: "-" | append: place -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- assign keys = keys | sort -%}
+{%- assign level_names = "Undergraduate|Undergraduate and graduate|Graduate|Other" | split: "|" -%}
+
+{% comment %}
+  Every course once, under its level. The script at the bottom of this page
+  builds the "Department" view from these same cards, using each card's
+  data-numbers and the department names in _data/departments.yml.
+{% endcomment %}
+<div id="courses-by-level" data-departments="{{ site.data.departments | jsonify | escape }}">
+  {%- assign group = "" -%}
+  {%- for key in keys -%}
+  {%- assign parts = key | split: "-" -%}
+  {%- assign level_index = parts[0] | minus: 1 -%}
+  {%- assign level = level_names[level_index] -%}
+  {%- assign place = parts[2] | minus: 1000 -%}
+  {%- assign course = site.data.courses[place] -%}
+  {%- if level != group -%}
+  {%- unless forloop.first %}
+  </ul>
+  {%- endunless %}
+  <h2 class="course-group">{{ level }}</h2>
+  <ul class="courses">
+  {%- assign group = level -%}
+  {%- endif %}
+    <li class="course" id="{{ course.number | default: course.name | slugify }}" data-numbers="{{ course.number | escape }}">
+      <div class="course-text">
+        <h3>{{ course.name }}</h3>
+        {% if course.number %}<p class="course-number">{{ course.number }}</p>{% endif %}
+        <p>{{ course.description }}</p>
+        {% if course.website %}<p class="more"><a href="{{ course.website }}">{{ course.website_label | default: 'Course website' }}</a></p>{% endif %}
+      </div>
+      <div class="course-media">{% include course-media.html course=course %}</div>
+    </li>
+  {%- if forloop.last %}
+  </ul>
+  {%- endif -%}
+  {%- endfor %}
+</div>
 
 {% comment %} The same list in the form search engines read (schema.org "Course"). Nothing to edit here;
-     it follows _data/courses.yml. {% endcomment %}
+     it follows _data/courses.yml, in the order above. {% endcomment %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Robotics courses at Virginia Tech",
   "itemListElement": [
-    {%- for course in site.data.courses %}
+    {%- for key in keys %}
+    {%- assign place = key | split: "-" | last | minus: 1000 %}
+    {%- assign course = site.data.courses[place] %}
     {%- assign anchor = course.number | default: course.name | slugify %}
     {
       "@type": "ListItem",
@@ -56,6 +123,106 @@ permalink: /courses/
     {%- endfor %}
   ]
 }
+</script>
+
+<script>
+  // Sort control for the course list. "Level" is the list as the page was
+  // built: every course once, lowest number first. "Department" is a second
+  // list made here from copies of the same cards, grouped by department. A
+  // course listed by several departments appears under each of them, showing
+  // that department's number(s) and an "Also listed as" line for the others.
+  (function () {
+    var byLevel = document.getElementById('courses-by-level');
+    var control = document.querySelector('.sort');
+    if (!byLevel || !control) return;
+
+    var names = JSON.parse(byLevel.dataset.departments || 'null') || {};
+    var buttons = control.querySelectorAll('button');
+
+    // "ME 4824 / CS 5844" becomes [{ text: "ME 4824", department: "ME", digits: 4824 }, ...]
+    function parse(numbers) {
+      return (numbers || '').split('/').map(function (text) {
+        text = text.trim().replace(/\s+/g, ' ');
+        var cut = text.lastIndexOf(' ');
+        return { text: text, department: cut > 0 ? text.slice(0, cut) : '', digits: parseInt(text.slice(cut + 1), 10) || 0 };
+      }).filter(function (number) { return number.text; });
+    }
+    function join(numbers) {
+      return numbers.map(function (number) { return number.text; }).join(' / ');
+    }
+
+    // One entry per course per department; a course without a department goes under "".
+    var groups = {};
+    Array.prototype.forEach.call(byLevel.querySelectorAll('.course'), function (course, index) {
+      var numbers = parse(course.dataset.numbers);
+      var departments = [];
+      numbers.forEach(function (number) {
+        if (departments.indexOf(number.department) < 0) departments.push(number.department);
+      });
+      if (!departments.length) departments.push('');
+      departments.forEach(function (department) {
+        var own = numbers.filter(function (number) { return number.department === department; });
+        var lowest = own.reduce(function (low, number) { return Math.min(low, number.digits); }, Infinity);
+        (groups[department] = groups[department] || []).push({
+          course: course, index: index, lowest: lowest, own: own,
+          others: numbers.filter(function (number) { return number.department !== department; })
+        });
+      });
+    });
+
+    // Departments in the order of their full names; "Other" last.
+    var byDepartment = document.createElement('div');
+    byDepartment.hidden = true;
+    Object.keys(groups).sort(function (a, b) {
+      if (!a || !b) return a ? -1 : b ? 1 : 0;
+      return (names[a] || a).localeCompare(names[b] || b);
+    }).forEach(function (department) {
+      var heading = document.createElement('h2');
+      heading.className = 'course-group';
+      heading.textContent = !department ? 'Other' : names[department] ? names[department] + ' (' + department + ')' : department;
+      var list = document.createElement('ul');
+      list.className = 'courses';
+      groups[department].sort(function (a, b) { return a.lowest - b.lowest || a.index - b.index; }).forEach(function (entry) {
+        var card = entry.course.cloneNode(true);
+        card.removeAttribute('id');   // the address /courses/#me-4524 stays with the card in the "Level" list
+        var line = card.querySelector('.course-number');
+        if (line && entry.others.length) {
+          line.textContent = join(entry.own);
+          var also = document.createElement('span');
+          also.className = 'course-also';
+          also.textContent = 'Also listed as ' + join(entry.others);
+          line.appendChild(also);
+        }
+        list.appendChild(card);
+      });
+      byDepartment.appendChild(heading);
+      byDepartment.appendChild(list);
+    });
+    byLevel.parentNode.insertBefore(byDepartment, byLevel.nextSibling);
+
+    function sortBy(mode) {
+      var show = mode === 'department' ? byDepartment : byLevel;
+      var hide = mode === 'department' ? byLevel : byDepartment;
+      // A video left playing in the list being hidden is stopped.
+      Array.prototype.forEach.call(hide.querySelectorAll('.media iframe'), function (frame) {
+        frame.src = frame.src.replace('autoplay=1', 'autoplay=0');
+      });
+      Array.prototype.forEach.call(hide.querySelectorAll('video[controls]'), function (video) {
+        video.pause();
+      });
+      hide.hidden = true;
+      show.hidden = false;
+      Array.prototype.forEach.call(buttons, function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.sort === mode));
+      });
+    }
+
+    control.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (button) sortBy(button.dataset.sort);
+    });
+    control.hidden = false;
+  })();
 </script>
 
 <script>

@@ -1,0 +1,8 @@
+# Department names for the letters in front of course numbers in
+# _data/courses.yml ("ME" in "ME 4524"). The Courses page uses them as headings
+# when it is sorted by department, for example "Mechanical Engineering (ME)".
+# A department that is not listed here is shown by its letters alone.
+AOE: Aerospace and Ocean Engineering
+CS: Computer Science
+ECE: Electrical and Computer Engineering
+ME: Mechanical Engineering

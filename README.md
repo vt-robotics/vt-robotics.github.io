@@ -12,7 +12,7 @@ The site is built with [Jekyll](https://jekyllrb.com/). Cloudflare builds and pu
 | Home page video | `assets/video/home.mp4`, joined from the clips in `_home-video/` (see below) |
 | The four panels on the home page | `_data/home_panels.yml` |
 | Sponsor logos on the home page | `_data/sponsors.yml` (logos go in `assets/images/sponsors/`) |
-| Courses | `_data/courses.yml` |
+| Courses | `_data/courses.yml` (the page sorts them by level itself; the department names it shows when sorted by department are in `_data/departments.yml`) |
 | Symposium page | `vrs.html` |
 | Photos on the Symposium page | `_data/vrs_photos.yml` (photos go in `assets/images/vrs/`, one folder per year; see below) |
 | Blog posts | one file per post in `_posts/`; its photos and other files go in `assets/blog/` (see below) |
