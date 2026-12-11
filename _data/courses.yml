@@ -48,6 +48,15 @@
   website: https://app.notion.com/p/vt-suyili/Soft-Robotics-VT-d1e8e257aa244412a2d0e412810478dd
   website_label: Course website
 
+- number: AOE 4984
+  name: Robot Perception
+  description: >-
+    How do robots know where they are and what's around them?
+    Sensors, representations, state estimation, sensor fusion, localization and mapping, object detection, machine learning for perception.
+    Hands-on modules with datasets, simulation, and physical robots.
+  image: /assets/images/courses/aoe4984.jpg
+  image_alt: Students testing small wheeled robots in class, beside a camera view with detected boats and an aerial image with its segmentation map.
+
 - number: CS 5624
   name: Natural Language Processing
   description: >-
