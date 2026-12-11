@@ -49,6 +49,8 @@
 # is what makes the page worth showing in search results. Leave it empty until
 # you have one.
 name: Kaveh Akbari Hamed
+also_known_as:
+  - Kaveh A. Hamed
 title: Associate Professor
 department: Mechanical Engineering
 area: Legged Robots
@@ -60,4 +62,8 @@ links:
     url: https://me.vt.edu/people/faculty/akbarihamed-kaveh.html
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=aOboTjAAAAAJ
+same_as:
+  - https://orcid.org/0000-0001-9597-1691
+  - https://www.linkedin.com/in/kaveh-akbari-hamed-17524169/
+  - https://autonomyandrobotics.centers.vt.edu/people/hamed.html
 ---

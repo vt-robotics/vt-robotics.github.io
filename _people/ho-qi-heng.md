@@ -14,4 +14,5 @@ links:
 same_as:
   - https://qihengho.com
   - https://orcid.org/0009-0006-0743-9341
+  - https://www.linkedin.com/in/qi-heng-ho-278264151
 ---

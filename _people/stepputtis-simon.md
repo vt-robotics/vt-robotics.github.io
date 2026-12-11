@@ -12,4 +12,10 @@ links:
     url: https://me.vt.edu/people/faculty/stepputtis-simon.html
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=WUQgzsAAAAAJ
+same_as:
+  - https://simonstepputtis.com/
+  - https://orcid.org/0009-0003-0519-3454
+  - https://github.com/sstepput
+  - https://www.linkedin.com/in/simon-stepputtis
+  - https://tealab.ai/people/simon/
 ---

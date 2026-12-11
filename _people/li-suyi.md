@@ -12,4 +12,7 @@ links:
     url: https://me.vt.edu/people/faculty/li-suyi.html
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=hu-rElUAAAAJ
+same_as:
+  - https://orcid.org/0000-0002-0355-1655
+  - https://beam.vt.edu/people/faculty/li-suyi.html
 ---

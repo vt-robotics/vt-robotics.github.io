@@ -15,4 +15,6 @@ links:
 same_as:
   - https://erikkomendera.com/
   - https://orcid.org/0000-0001-6760-6662
+  - https://faser.me.vt.edu/team/komendera-erik.html
+  - https://autonomyandrobotics.centers.vt.edu/people/komendera.html
 ---
