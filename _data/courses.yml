@@ -46,6 +46,14 @@
   image: /assets/images/courses/me4584.jpg
   image_alt: Students programming robots.
 
+- number: ME 4734
+  name: Robotics and Mechatronics Seminar
+  description: >-
+    Join weekly seminars on robotics and mechatronics.
+    Hear about the latest research in the field, plus career guidance for seniors.
+  image: /assets/images/courses/me4734.jpg
+  image_alt: A speaker presenting to a full room of attendees.
+
 - number: ME 4044 / ME 5044
   name: Soft Robotics
   description: >-
