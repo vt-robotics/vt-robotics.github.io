@@ -64,6 +64,14 @@
   website: https://app.notion.com/p/vt-suyili/Soft-Robotics-VT-d1e8e257aa244412a2d0e412810478dd
   website_label: Course website
 
+- number: ME 4744 / ME 5735
+  name: Advanced Mechatronics
+  description: >-
+    Learn how to build a robot from scratch.
+    Programming microcontrollers, working with sensors, motor sizing and control.
+  image: /assets/images/courses/me4744.jpg
+  image_alt: A microcontroller board wired to a breadboard, a small motor with a wheel, and the leads of a bench power supply.
+
 - number: AOE 4984
   name: Robot Perception
   description: >-
